@@ -1,3 +1,5 @@
+Final verification of 55fe23f — full regression `python -m pytest -q` passed **103 tests in 245.90s**, exit 0. Evidence `data/commercial/release-suite.log`. Local URL returned HTTP 200.
+
 ## Commercial finalization checkpoint â€” 2026-12-26
 
 Dedicated branch feature/commercial-pilot-finalization descends from 93775f3. Correctness checkpoint 53320a5 repairs future receipt cutoff disagreement and filters daily open work. Package checkpoint 8a2c82b adds downloadable 32-row onboarding templates, commercial materials and frozen evaluation. Final follow-up exposes latest evidence before raw records, exact recipient preview and a day-91 email-denial regression with fresh SMS.
