@@ -1,0 +1,9 @@
+criterion,weight,our_baseline,incumbent_FSM_evidence,recovery_layer_evidence,managed_service_evidence,comparison_limit
+Competitive relevance,15,5,C01-C03 native follow-up,C04-C05 sequences,C13-C15 managed recovery,No independent competitor score assigned
+Outcome ROI,20,5,Native reporting exists,C04 attribution claim,C15 outcome matching claim,No verified causal paid results across vendors
+Workflow reliability,15,6,Public workflows documented,Public workflows documented,Public workflows documented,Competitor sandbox not exercised
+Integrations onboarding,15,3,S01-S02 APIs documented,Named integrations untested,Custom onboarding quotes,Our CSV local only
+UX,10,6,Public help journeys,Illustrative demos,Audit and proposal funnels,No authenticated comparative usability trial
+Security compliance,10,4,Scoped APIs documented,Internal controls UNKNOWN,Internal controls UNKNOWN,Do not treat disclosures as certifications
+Economics,10,5,Native upgrade may beat added vendor,Many quote-only offers,C13 and S05 transparent options,Usage and human labor differ
+Tests operability,5,7,UNKNOWN,UNKNOWN,UNKNOWN,Our 61 baseline pass plus seven new failures

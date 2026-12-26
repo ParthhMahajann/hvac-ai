@@ -1,0 +1,3 @@
+external_id,name,email,zone,message,consent
+DEMO-001,Fictional Taylor,taylor@example.test,North,My AC is not cooling,1
+DEMO-002,Fictional Riley,riley@example.test,West,Need a maintenance tune-up,1

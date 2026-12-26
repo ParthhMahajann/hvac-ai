@@ -1,0 +1,15 @@
+{
+  "currency": "USD",
+  "pilot_fee_cents": 65000,
+  "monthly_fee_cents": 59900,
+  "labor_hour_cents": 2500,
+  "sms_base_usd_per_segment": 0.0083,
+  "sms_carrier_reserve_usd_per_segment": 0.005,
+  "email_reserve_usd_per_message": 0.001,
+  "voice_optional_usd_per_minute": 0.20,
+  "cases": {
+    "low": {"sms_segments": 100, "emails": 100, "llm_reserve_cents": 100, "crm_reserve_cents": 0, "hosting_cents": 1000, "support_hours": 3, "onboarding_hours": 3, "cac_cents": 15000, "monthly_churn": 0.03, "optional_voice_minutes": 300},
+    "base": {"sms_segments": 300, "emails": 300, "llm_reserve_cents": 300, "crm_reserve_cents": 2500, "hosting_cents": 2000, "support_hours": 6, "onboarding_hours": 6, "cac_cents": 30000, "monthly_churn": 0.06, "optional_voice_minutes": 1000},
+    "high": {"sms_segments": 1000, "emails": 1000, "llm_reserve_cents": 1000, "crm_reserve_cents": 10000, "hosting_cents": 4000, "support_hours": 12, "onboarding_hours": 10, "cac_cents": 60000, "monthly_churn": 0.12, "optional_voice_minutes": 3000}
+  }
+}

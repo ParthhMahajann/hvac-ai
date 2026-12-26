@@ -1,0 +1,24 @@
+.recovery-brief{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;background:var(--nav);color:white;padding:24px;margin-bottom:20px;border-radius:8px}
+.recovery-brief h2{font-size:23px;max-width:35ch;margin-bottom:10px}
+.recovery-brief p,.recovery-brief small{color:#c7dce3;font-size:13px;max-width:65ch}
+.recovery-actual{border-left:1px solid #68848f;padding-left:24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.recovery-actual strong{font-size:30px;font-variant-numeric:tabular-nums}
+.recovery-ledger .toolbar label{margin:0;font-size:14px}
+.recovery-ledger table{font-size:13px;white-space:normal}
+.recovery-ledger th{cursor:default}
+.recovery-ledger td{max-width:280px;vertical-align:top;padding:15px 12px}
+.recovery-ledger td small{display:block;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.recovery-ledger td:first-child{min-width:190px}
+.recovery-ledger .reason-cell{min-width:210px}
+.recovery-ledger .tablewrap{max-height:55vh;position:relative}
+.recovery-ledger button{position:relative}
+.recovery-definitions{margin-top:18px;padding:16px;border-top:1px solid var(--line)}
+.recovery-definitions p{max-width:80ch}
+.recovery-brief>*{min-width:0}
+.mapping-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-bottom:20px}
+.mapping-grid label{overflow-wrap:anywhere}
+#mapResult{margin:16px 0;padding:12px;background:var(--ice);max-height:230px;overflow:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:750px){.recovery-brief{grid-template-columns:1fr}.recovery-actual{border-left:0;border-top:1px solid #68848f;padding:18px 0 0}.mapping-grid{grid-template-columns:1fr}.local{display:inline-block}}
+@media(max-width:600px){.controls{flex-wrap:wrap;width:100%}.recovery-ledger .toolbar{align-items:flex-start}.recovery-ledger .toolbar select{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

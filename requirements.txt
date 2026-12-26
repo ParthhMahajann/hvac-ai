@@ -1,0 +1,4 @@
+-r requirements-runtime.txt
+pytest==9.1.1
+playwright==1.63.0
+psutil==6.1.1

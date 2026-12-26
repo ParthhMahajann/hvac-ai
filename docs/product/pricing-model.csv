@@ -1,0 +1,4 @@
+scenario,classification,sms_segments,sms_cost_cents,email_cost_cents,llm_reserve_cents,crm_reserve_cents,hosting_cents,support_hours,support_cents,onboarding_hours,onboarding_cents,core_voice_minutes,core_STT_TTS_cents,recurring_cost_cents,pilot_cost_cents,pilot_fee_cents,pilot_contribution_cents,monthly_fee_cents,monthly_contribution_cents,contribution_margin_percent,cac_cents,payback_months,assumed_churn,simplified_lifetime_months,optional_voice_minutes,optional_voice_increment_cents
+low,ASSUMPTIONS NOT QUOTES,100,133,10,100,0,1000,3,7500,3,7500,0,0,8743,16243,65000,48757,59900,51157,85.4,15000,0.29,0.03,33.33,300,6000
+base,ASSUMPTIONS NOT QUOTES,300,399,30,300,2500,2000,6,15000,6,15000,0,0,20229,35229,65000,29771,59900,39671,66.23,30000,0.76,0.06,16.67,1000,20000
+high,ASSUMPTIONS NOT QUOTES,1000,1330,100,1000,10000,4000,12,30000,10,25000,0,0,46430,71430,65000,-6430,59900,13470,22.49,60000,4.45,0.12,8.33,3000,60000
