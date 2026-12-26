@@ -80,7 +80,7 @@ def findings(c,branch):
         b=one(c,'SELECT * FROM billing_evidence WHERE job=?',(j['id'],))
         i=one(c,'SELECT * FROM invoices WHERE job=?',(j['id'],))
         if j['status'] not in ('complete','cancelled'):continue
-        payments=rows(c,'SELECT * FROM payments WHERE invoice=? ORDER BY created,id',(i['id'],)) if i else []
+        payments=rows(c,'SELECT * FROM payments WHERE invoice=? AND created<=? ORDER BY created,id',(i['id'],now(c))) if i else []
         net=sum(p['amount'] for p in payments)
         source={'job':j,'billing_evidence':b,'invoice':i,'payments':payments,'net_collected_cents':net,'balance_cents':i['total']-net if i else None}
         ids=[j['id']]+([b['id']] if b else [])+([i['id']] if i else [])+[p['id'] for p in payments]
@@ -188,6 +188,9 @@ def register(app,scope):
     def filtered(r):
         for key in ('status','workflow','bucket'):
             value=request.args.get(key,'all')
+            if key=='status' and value=='working':
+                r['cases']=[x for x in r['cases'] if x['status'] not in ('RESOLVED','SUPPRESSED')]
+                continue
             if key=='status' and value not in STATUSES|{'all'}:raise HTTPException(422,'Unknown status')
             if value!='all':r['cases']=[x for x in r['cases'] if x[key]==value]
         query=request.args.get('q','').lower()[:200]

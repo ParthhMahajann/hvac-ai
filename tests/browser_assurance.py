@@ -89,7 +89,7 @@ with sync_playwright() as p:
     page.locator('#raWorkflow').select_option('billing');page.locator('#raSearch').fill('RA-J-balance');page.get_by_role('button',name='Review RA-J-balance',exact=True).click()
     page.get_by_role('heading',name='RA-J-balance · INVOICE_BALANCE').wait_for()
     assert '$500.00' in page.locator('#raDetail').inner_text()
-    page.locator('#raSearch').fill('RA-J-warranty');page.locator('[data-ra-case]').click()
+    page.locator('#raStatus').select_option('all');page.locator('#raSearch').fill('RA-J-warranty');page.locator('[data-ra-case]').click()
     page.get_by_role('heading',name='RA-J-warranty · ZERO_CHARGE').wait_for()
     assert 'ZERO_CHARGE' in page.locator('#raDetail').inner_text()
     for width,height in [(1920,1080),(390,844)]:
