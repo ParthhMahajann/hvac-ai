@@ -1,3 +1,9 @@
+## Final revenue assurance release checkpoint — 2026-12-26
+
+`python -m pytest -q`: **92 passed in 197.53s**, no reported failures/skips (`data/revenue-assurance/release-suite.log`). Earlier guard suite 91 passed in 200.20s. Four JavaScript syntax checks and Python compile passed again (`static-checks.json`). Current reviewed source is implementation commit 6b03bae plus documentation/evidence follow-up. Final URL check after source reload passed (`release-launch-check.log`), app health HTTP 200 on loopback 8093, zero browser errors/external requests across three viewports; screenshots visually inspected. Current review launch 0.67s. Preserved root DB files: 21/21 equal SHA-256 (`preservation-check.json`). Source/template isolation checks include reserved/existing DB refusal and complete five-entity CSV replay.
+
+[Delivery](REVENUE_ASSURANCE_DELIVERY.md) and [machine-readable evidence](REVENUE_ASSURANCE_EVIDENCE.json) record exact database, commands, implementation, model results and unresolved gates. Resolved case counts include already-paid source records from first scan; they are not evidence of staff wins or incremental collections. Staff actions and measured time are separate. All logs named in this paragraph live under data/revenue-assurance/.
+
 ## 2026-12-26 revenue assurance execution evidence
 
 Branch `feature/revenue-assurance` from baseline `5062072`. The only initial untracked file was the new authoritative prompt, checkpointed before work. Existing database files were never selected for app/test imports or reset. Before/after SHA-256 manifests are under `data/revenue-assurance/`; final preservation comparison is recorded at delivery. Prior statements about an absent Git repository are historical and superseded.

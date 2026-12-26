@@ -1,3 +1,7 @@
+## Revenue assurance final checkpoint — 2026-12-26
+
+Implemented the focused local estimate/billing queue and evidence dashboard; final backend **92 passed in 197.53s**. New Chrome workflow passed in fallback and actual local-model modes at 1366/1920/390 widths; A–G and mapping regressions passed. Native restart/backup passed. Review URL http://127.0.0.1:8093/?view=assurance is verified using a new isolated fictional database; Charlotte / owner. All 21 preserved root DB hashes unchanged. Implementation commit 6b03bae on feature/revenue-assurance. See REVENUE_ASSURANCE_DELIVERY.md, RUNBOOK, QUALITY and RELEASE_GATES, plus REVENUE_ASSURANCE_EVIDENCE.json. Model quality is insufficient (10/19 category matches; 3/19 current-message citations), human timing/independent operator absent, commercial release BLOCKED. Historical checkpoints below remain dated evidence.
+
 # Build status
 
 ## Competitive rebuild release checkpoint — 2026-12-26

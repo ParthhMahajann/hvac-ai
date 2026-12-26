@@ -66,7 +66,7 @@ v1: baseline 6/16, local 8/16, routing 16/16, current-message citations 3/16. Ex
 
 Corpus: `fixtures/assurance-heldout.json`, `fixtures/assurance-heldout-extension.json`. Labels and required supporting record IDs are specified independently of model output. Keep these files held out; create a separate development set before attempting quality improvements. Financial answer labels use independent fixed expected cents and categories, compared to persisted findings.
 
-Use `fixtures/assurance-human-comparison.csv` plus the three extension IDs, hide expected labels/model output, and follow the independent operator procedure in REVENUE_ASSURANCE_RUNBOOK.md. Human review/correction seconds and hourly cost are UNKNOWN until actually measured. Cost/case uses inclusive review time, with correction included once. No experienced operator participated; no human-equivalence result exists.
+Use `fixtures/assurance-human-comparison.csv` covering all 19 case IDs, hide expected labels/model output, and follow the independent operator procedure in REVENUE_ASSURANCE_RUNBOOK.md. Human review/correction seconds and hourly cost are UNKNOWN until actually measured. Cost/case uses inclusive review time, with correction included once. No experienced operator participated; no human-equivalence result exists.
 
 Raw evidence:
 - [assurance-quality-x7j2u6ow](../data/assurance-quality-x7j2u6ow/evidence.json)

@@ -1,0 +1,93 @@
+{
+  "verified_at_local": "2026-12-26T14:19:37",
+  "implementation_commit": "6b03bae",
+  "branch": "feature/revenue-assurance",
+  "baseline": "5062072",
+  "backend": {
+    "passed": 92,
+    "seconds": 197.53,
+    "log": "data/revenue-assurance/release-suite.log"
+  },
+  "browser_fallback": "data/assurance-browser-96nngs3s/evidence.json",
+  "browser_live": "data/assurance-browser-geoyiolt/evidence.json",
+  "browser_mapping": "data/rebuild-browser-nz3x9x1s/evidence.json",
+  "browser_A_G": "data/browser-scenarios/evidence.json",
+  "native": "data/assurance-operability-jjnmjta0/evidence.json",
+  "quality": [
+    "data/assurance-quality-x7j2u6ow/evidence.json",
+    "data/assurance-quality-zxu5bucm/evidence.json"
+  ],
+  "quality_summary": {
+    "baseline_category_matches": 8,
+    "live_category_matches": 10,
+    "cases": 19,
+    "current_message_citations": 3,
+    "deterministic_routes_correct": 19,
+    "bounded_draft_commitments": 0,
+    "independent_financial_labels_exact": 5,
+    "financial_labels": 5,
+    "human_comparison": "NOT RUN"
+  },
+  "preservation": {
+    "files": 21,
+    "all_hashes_equal": true,
+    "manifest": "data/revenue-assurance/preservation-check.json"
+  },
+  "static_checks": [
+    {
+      "command": [
+        "node",
+        "--check",
+        "web\\app.js"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "web\\recovery.js"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "web\\assurance.js"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "web\\media.js"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "compileall",
+        "-q",
+        "app"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "running_review": {
+    "directory": "E:\\hvac-ai-demo\\data\\assurance-review-9d6643a91c7a49c889a943ab69fe4b08",
+    "mode": "fallback",
+    "pid": 9444,
+    "database": "E:\\hvac-ai-demo\\data\\assurance-review-9d6643a91c7a49c889a943ab69fe4b08\\review.db"
+  },
+  "verified_url": "http://127.0.0.1:8093/?view=assurance",
+  "commercial_release": "BLOCKED"
+}
