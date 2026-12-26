@@ -1,0 +1,12 @@
+# Separate financial answer sheet. Blank amount denotes unknown.
+job,total,paid,refund,classification,expected_bucket,expected_exposure
+F01,99999,66666,16667,billable,receivable,50000
+F02,120001,120001,1,billable,receivable,1
+F03,80000,40000,40000,billable,receivable,80000
+F04,75000,75000,0,billable,receivable,0
+F05,22222,22222,22222,disputed,disputed,22222
+F06,55333,30000,333,disputed,disputed,25666
+F07,0,0,0,warranty,excluded,0
+F08,0,0,0,no_charge,excluded,0
+F09,68000,0,0,missing_invoice,unbilled,68000
+F10,39000,0,0,missing_order,uncertain,

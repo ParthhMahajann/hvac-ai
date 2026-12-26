@@ -197,6 +197,19 @@ def register(app,scope):
         if query:r['cases']=[x for x in r['cases'] if query in json.dumps(x).lower()]
         return r
 
+    @app.get('/api/assurance/templates')
+    def assurance_templates(s=Depends(scope)):
+        allowed(s,True)
+        from pathlib import Path
+        from zipfile import ZipFile
+        archive=io.BytesIO()
+        folder=Path(__file__).resolve().parents[1]/'deliverables'/'commercial'/'templates'
+        with ZipFile(archive,'w') as files:
+            for path in sorted(folder.iterdir()):
+                if path.suffix in ('.json','.csv'):
+                    files.write(path,path.name)
+        return Response(archive.getvalue(),mimetype='application/zip',headers={'Content-Disposition':'attachment; filename=fictional-pilot-templates.zip'})
+
     @app.post('/api/assurance/scan')
     def assurance_scan(s=Depends(scope)):
         allowed(s,True);body()

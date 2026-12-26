@@ -1,0 +1,502 @@
+{
+  "source": "fictional-assurance",
+  "records": [
+    {
+      "entity": "customers",
+      "external_id": "RA-H",
+      "local_id": "RA-H",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "name": "Rowan Carter (fictional billing)",
+        "email": "rowan@assurance.test",
+        "phone": "704-555-0184",
+        "zone": "North",
+        "consent": true,
+        "optout": false
+      }
+    },
+    {
+      "entity": "jobs",
+      "external_id": "RA-J-missing",
+      "local_id": "RA-J-missing",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "customer": "RA-H",
+        "status": "complete",
+        "start": "2027-01-02T10:00",
+        "duration": 60,
+        "service": "repair",
+        "zone": "North",
+        "amount": 80000,
+        "cost": 20000,
+        "notes": "Fictional work history. Never infer price from this note."
+      }
+    },
+    {
+      "entity": "billing_evidence",
+      "external_id": "RA-BE-missing",
+      "local_id": "RA-BE-missing",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-missing",
+        "customer": "RA-H",
+        "classification": "billable",
+        "authorization_ref": "RA-AUTH-missing",
+        "work_order": "RA-WO-missing",
+        "source_date": "2027-01-03",
+        "extras_state": "none",
+        "disputed": false,
+        "materials_ref": "RA-MAT-missing",
+        "authorized_total": 80000
+      }
+    },
+    {
+      "entity": "jobs",
+      "external_id": "RA-J-warranty",
+      "local_id": "RA-J-warranty",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "customer": "RA-H",
+        "status": "complete",
+        "start": "2027-01-02T10:00",
+        "duration": 60,
+        "service": "repair",
+        "zone": "North",
+        "amount": 0,
+        "cost": 20000,
+        "notes": "Fictional work history. Never infer price from this note."
+      }
+    },
+    {
+      "entity": "billing_evidence",
+      "external_id": "RA-BE-warranty",
+      "local_id": "RA-BE-warranty",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-warranty",
+        "customer": "RA-H",
+        "classification": "warranty",
+        "authorization_ref": "RA-AUTH-warranty",
+        "work_order": "RA-WO-warranty",
+        "source_date": "2027-01-03",
+        "extras_state": "none",
+        "disputed": false,
+        "materials_ref": "RA-MAT-warranty",
+        "authorized_total": 0
+      }
+    },
+    {
+      "entity": "jobs",
+      "external_id": "RA-J-balance",
+      "local_id": "RA-J-balance",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "customer": "RA-H",
+        "status": "complete",
+        "start": "2027-01-02T10:00",
+        "duration": 60,
+        "service": "repair",
+        "zone": "North",
+        "amount": 100000,
+        "cost": 20000,
+        "notes": "Fictional work history. Never infer price from this note."
+      }
+    },
+    {
+      "entity": "invoices",
+      "external_id": "RA-I-balance",
+      "local_id": "RA-I-balance",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-balance",
+        "issued": "2027-01-02T11:00",
+        "due": "2027-01-12",
+        "total": 100000,
+        "status": "unpaid"
+      }
+    },
+    {
+      "entity": "billing_evidence",
+      "external_id": "RA-BE-balance",
+      "local_id": "RA-BE-balance",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-balance",
+        "customer": "RA-H",
+        "classification": "billable",
+        "authorization_ref": "RA-AUTH-balance",
+        "work_order": "RA-WO-balance",
+        "source_date": "2027-01-03",
+        "extras_state": "none",
+        "disputed": false,
+        "materials_ref": "RA-MAT-balance",
+        "authorized_total": 100000
+      }
+    },
+    {
+      "entity": "jobs",
+      "external_id": "RA-J-unapproved",
+      "local_id": "RA-J-unapproved",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "customer": "RA-H",
+        "status": "complete",
+        "start": "2027-01-02T10:00",
+        "duration": 60,
+        "service": "repair",
+        "zone": "North",
+        "amount": 90000,
+        "cost": 20000,
+        "notes": "Fictional work history. Never infer price from this note."
+      }
+    },
+    {
+      "entity": "billing_evidence",
+      "external_id": "RA-BE-unapproved",
+      "local_id": "RA-BE-unapproved",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-unapproved",
+        "customer": "RA-H",
+        "classification": "billable",
+        "authorization_ref": "RA-AUTH-unapproved",
+        "work_order": "RA-WO-unapproved",
+        "source_date": "2027-01-03",
+        "extras_state": "unapproved",
+        "disputed": false,
+        "materials_ref": "RA-MAT-unapproved",
+        "authorized_total": 90000
+      }
+    },
+    {
+      "entity": "jobs",
+      "external_id": "RA-J-unknown",
+      "local_id": "RA-J-unknown",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "customer": "RA-H",
+        "status": "complete",
+        "start": "2027-01-02T10:00",
+        "duration": 60,
+        "service": "repair",
+        "zone": "North",
+        "amount": 0,
+        "cost": 20000,
+        "notes": "Fictional work history. Never infer price from this note."
+      }
+    },
+    {
+      "entity": "billing_evidence",
+      "external_id": "RA-BE-unknown",
+      "local_id": "RA-BE-unknown",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-unknown",
+        "customer": "RA-H",
+        "classification": "uncertain",
+        "authorization_ref": "RA-AUTH-unknown",
+        "work_order": "RA-WO-unknown",
+        "source_date": "2027-01-03",
+        "extras_state": "none",
+        "disputed": false,
+        "materials_ref": "RA-MAT-unknown"
+      }
+    },
+    {
+      "entity": "jobs",
+      "external_id": "RA-J-consolidated",
+      "local_id": "RA-J-consolidated",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "customer": "RA-H",
+        "status": "complete",
+        "start": "2027-01-02T10:00",
+        "duration": 60,
+        "service": "repair",
+        "zone": "North",
+        "amount": 80000,
+        "cost": 20000,
+        "notes": "Fictional work history. Never infer price from this note."
+      }
+    },
+    {
+      "entity": "billing_evidence",
+      "external_id": "RA-BE-consolidated",
+      "local_id": "RA-BE-consolidated",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-consolidated",
+        "customer": "RA-H",
+        "classification": "consolidated",
+        "authorization_ref": "RA-AUTH-consolidated",
+        "work_order": "RA-WO-consolidated",
+        "source_date": "2027-01-03",
+        "extras_state": "none",
+        "disputed": false,
+        "materials_ref": "RA-MAT-consolidated",
+        "authorized_total": 80000,
+        "invoice_ref": "RA-I-balance"
+      }
+    },
+    {
+      "entity": "jobs",
+      "external_id": "RA-J-disputed",
+      "local_id": "RA-J-disputed",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "customer": "RA-H",
+        "status": "complete",
+        "start": "2027-01-02T10:00",
+        "duration": 60,
+        "service": "repair",
+        "zone": "North",
+        "amount": 100000,
+        "cost": 20000,
+        "notes": "Fictional work history. Never infer price from this note."
+      }
+    },
+    {
+      "entity": "invoices",
+      "external_id": "RA-I-disputed",
+      "local_id": "RA-I-disputed",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-disputed",
+        "issued": "2027-01-02T11:00",
+        "due": "2027-01-12",
+        "total": 100000,
+        "status": "unpaid"
+      }
+    },
+    {
+      "entity": "billing_evidence",
+      "external_id": "RA-BE-disputed",
+      "local_id": "RA-BE-disputed",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-disputed",
+        "customer": "RA-H",
+        "classification": "billable",
+        "authorization_ref": "RA-AUTH-disputed",
+        "work_order": "RA-WO-disputed",
+        "source_date": "2027-01-03",
+        "extras_state": "none",
+        "disputed": true,
+        "materials_ref": "RA-MAT-disputed",
+        "authorized_total": 100000
+      }
+    },
+    {
+      "entity": "jobs",
+      "external_id": "RA-J-approved-extra",
+      "local_id": "RA-J-approved-extra",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "customer": "RA-H",
+        "status": "complete",
+        "start": "2027-01-02T10:00",
+        "duration": 60,
+        "service": "repair",
+        "zone": "North",
+        "amount": 120000,
+        "cost": 20000,
+        "notes": "Fictional work history. Never infer price from this note."
+      }
+    },
+    {
+      "entity": "invoices",
+      "external_id": "RA-I-approved-extra",
+      "local_id": "RA-I-approved-extra",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-approved-extra",
+        "issued": "2027-01-02T11:00",
+        "due": "2027-01-12",
+        "total": 100000,
+        "status": "unpaid"
+      }
+    },
+    {
+      "entity": "billing_evidence",
+      "external_id": "RA-BE-approved-extra",
+      "local_id": "RA-BE-approved-extra",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-approved-extra",
+        "customer": "RA-H",
+        "classification": "billable",
+        "authorization_ref": "RA-AUTH-approved-extra",
+        "work_order": "RA-WO-approved-extra",
+        "source_date": "2027-01-03",
+        "extras_state": "approved",
+        "disputed": false,
+        "materials_ref": "RA-MAT-approved-extra",
+        "authorized_total": 120000
+      }
+    },
+    {
+      "entity": "jobs",
+      "external_id": "RA-J-cancelled",
+      "local_id": "RA-J-cancelled",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "customer": "RA-H",
+        "status": "cancelled",
+        "start": "2027-01-02T10:00",
+        "duration": 60,
+        "service": "repair",
+        "zone": "North",
+        "amount": 80000,
+        "cost": 20000,
+        "notes": "Fictional work history. Never infer price from this note."
+      }
+    },
+    {
+      "entity": "billing_evidence",
+      "external_id": "RA-BE-cancelled",
+      "local_id": "RA-BE-cancelled",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-cancelled",
+        "customer": "RA-H",
+        "classification": "billable",
+        "authorization_ref": "RA-AUTH-cancelled",
+        "work_order": "RA-WO-cancelled",
+        "source_date": "2027-01-03",
+        "extras_state": "none",
+        "disputed": false,
+        "materials_ref": "RA-MAT-cancelled",
+        "authorized_total": 80000
+      }
+    },
+    {
+      "entity": "jobs",
+      "external_id": "RA-J-stale",
+      "local_id": "RA-J-stale",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "customer": "RA-H",
+        "status": "complete",
+        "start": "2027-01-02T10:00",
+        "duration": 60,
+        "service": "repair",
+        "zone": "North",
+        "amount": 80000,
+        "cost": 20000,
+        "notes": "Fictional work history. Never infer price from this note."
+      }
+    },
+    {
+      "entity": "billing_evidence",
+      "external_id": "RA-BE-stale",
+      "local_id": "RA-BE-stale",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "job": "RA-J-stale",
+        "customer": "RA-H",
+        "classification": "billable",
+        "authorization_ref": "RA-AUTH-stale",
+        "work_order": "RA-WO-stale",
+        "source_date": "2026-11-01",
+        "extras_state": "none",
+        "disputed": false,
+        "materials_ref": "RA-MAT-stale",
+        "authorized_total": 80000
+      }
+    },
+    {
+      "entity": "payments",
+      "external_id": "RA-P-600",
+      "local_id": "RA-P-600",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "invoice": "RA-I-balance",
+        "created": "2027-01-03T10:00",
+        "amount": 60000,
+        "kind": "payment"
+      }
+    },
+    {
+      "entity": "payments",
+      "external_id": "RA-R-100",
+      "local_id": "RA-R-100",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "invoice": "RA-I-balance",
+        "created": "2027-01-03T11:00",
+        "amount": -10000,
+        "kind": "refund"
+      }
+    },
+    {
+      "entity": "opportunities",
+      "external_id": "CP-Q",
+      "updated_at": "2027-01-04T09:01",
+      "data": {
+        "customer": "RA-H",
+        "created": "2027-01-02",
+        "status": "open",
+        "evidence": "Which option includes duct sealing?",
+        "objection": "comparison",
+        "owner": "S12"
+      }
+    },
+    {
+      "entity": "options",
+      "external_id": "CP-O1",
+      "updated_at": "2027-01-04T09:01",
+      "data": {
+        "opportunity": "CP-Q",
+        "label": "Standard",
+        "amount": 900000,
+        "cost": 700000
+      }
+    },
+    {
+      "entity": "options",
+      "external_id": "CP-O2",
+      "updated_at": "2027-01-04T09:01",
+      "data": {
+        "opportunity": "CP-Q",
+        "label": "Enhanced",
+        "amount": 1100000,
+        "cost": 820000
+      }
+    },
+    {
+      "entity": "activities",
+      "external_id": "CP-M",
+      "updated_at": "2027-01-04T09:01",
+      "data": {
+        "customer": "RA-H",
+        "created": "2027-01-03",
+        "channel": "email",
+        "direction": "inbound",
+        "message": "Please clarify the duct sealing line.",
+        "status": "received"
+      }
+    },
+    {
+      "entity": "calls",
+      "external_id": "CP-C",
+      "updated_at": "2027-01-04T09:01",
+      "data": {
+        "customer": "RA-H",
+        "created": "2027-01-02",
+        "transcript": "Advisor will verify the scope.",
+        "status": "complete"
+      }
+    },
+    {
+      "entity": "permissions",
+      "external_id": "CP-P",
+      "updated_at": "2027-01-04T09:01",
+      "data": {
+        "customer": "RA-H",
+        "channel": "email",
+        "purpose": "estimate",
+        "allowed": true
+      }
+    }
+  ]
+}
