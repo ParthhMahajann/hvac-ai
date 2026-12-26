@@ -1,0 +1,26 @@
+{
+  "source": "fictional-assurance-invalid",
+  "records": [
+    {
+      "entity": "jobs",
+      "external_id": "bad-time",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "customer": "RA-H",
+        "status": "complete",
+        "start": "not-a-date"
+      }
+    },
+    {
+      "entity": "billing_evidence",
+      "external_id": "cross-house",
+      "updated_at": "2027-01-04T09:00",
+      "data": {
+        "customer": "C0000",
+        "job": "RA-J-missing",
+        "classification": "billable",
+        "source_date": "2027-01-03"
+      }
+    }
+  ]
+}

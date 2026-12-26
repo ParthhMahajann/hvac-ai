@@ -1,0 +1,11 @@
+external_id,local_id,updated_at,authorization_ref,authorized_total,classification,customer,disputed,extras_state,invoice_ref,job,materials_ref,source_date,work_order
+RA-BE-missing,RA-BE-missing,2027-01-04T09:00,RA-AUTH-missing,80000,billable,RA-H,false,none,,RA-J-missing,RA-MAT-missing,2027-01-03,RA-WO-missing
+RA-BE-warranty,RA-BE-warranty,2027-01-04T09:00,RA-AUTH-warranty,0,warranty,RA-H,false,none,,RA-J-warranty,RA-MAT-warranty,2027-01-03,RA-WO-warranty
+RA-BE-balance,RA-BE-balance,2027-01-04T09:00,RA-AUTH-balance,100000,billable,RA-H,false,none,,RA-J-balance,RA-MAT-balance,2027-01-03,RA-WO-balance
+RA-BE-unapproved,RA-BE-unapproved,2027-01-04T09:00,RA-AUTH-unapproved,90000,billable,RA-H,false,unapproved,,RA-J-unapproved,RA-MAT-unapproved,2027-01-03,RA-WO-unapproved
+RA-BE-unknown,RA-BE-unknown,2027-01-04T09:00,RA-AUTH-unknown,,uncertain,RA-H,false,none,,RA-J-unknown,RA-MAT-unknown,2027-01-03,RA-WO-unknown
+RA-BE-consolidated,RA-BE-consolidated,2027-01-04T09:00,RA-AUTH-consolidated,80000,consolidated,RA-H,false,none,RA-I-balance,RA-J-consolidated,RA-MAT-consolidated,2027-01-03,RA-WO-consolidated
+RA-BE-disputed,RA-BE-disputed,2027-01-04T09:00,RA-AUTH-disputed,100000,billable,RA-H,true,none,,RA-J-disputed,RA-MAT-disputed,2027-01-03,RA-WO-disputed
+RA-BE-approved-extra,RA-BE-approved-extra,2027-01-04T09:00,RA-AUTH-approved-extra,120000,billable,RA-H,false,approved,,RA-J-approved-extra,RA-MAT-approved-extra,2027-01-03,RA-WO-approved-extra
+RA-BE-cancelled,RA-BE-cancelled,2027-01-04T09:00,RA-AUTH-cancelled,80000,billable,RA-H,false,none,,RA-J-cancelled,RA-MAT-cancelled,2027-01-03,RA-WO-cancelled
+RA-BE-stale,RA-BE-stale,2027-01-04T09:00,RA-AUTH-stale,80000,billable,RA-H,false,none,,RA-J-stale,RA-MAT-stale,2026-11-01,RA-WO-stale

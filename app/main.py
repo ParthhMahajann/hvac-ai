@@ -493,6 +493,8 @@ def action(a:Action,s=Depends(scope)):
                     next_check=stamp(dt(now(c))+timedelta(minutes=15))
                     c.execute('UPDATE outreach_deliveries SET last_reason=?,next_attempt=? WHERE task=?',(exc.detail,next_check,t['id']))
             result={'clock':now(c),'processed_retries':retries}
+            from .assurance import daily_scan
+            daily_scan(c,branch)
         elif k=='pilot':
             existing=rows(c,'SELECT p.* FROM pilot p JOIN customers u ON u.id=p.customer WHERE u.branch=?',(branch,))
             if not existing:
@@ -589,6 +591,8 @@ from .media import register as register_media
 register_media(app, scope)
 from .recovery import register as register_recovery
 register_recovery(app, scope)
+from .assurance import register as register_assurance
+register_assurance(app, scope)
 app.mount('/',StaticFiles(directory=ROOT/'web',html=True),name='web')
 
 

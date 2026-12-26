@@ -22,13 +22,18 @@ ENTITIES = {
  'invoices': ('invoices', ('job',), {'job','issued','due','total','status'}),
  'payments': ('payments', ('invoice',), {'invoice','created','amount','kind'}),
  'permissions': ('customers', ('customer',), {'customer','consent','optout','channel','purpose','allowed'}),
+ 'billing_evidence': ('billing_evidence', ('customer','job'), {'customer','job','classification','authorized_total','authorization_ref','work_order','source_date','extras_state','disputed','invoice_ref','materials_ref'}),
 }
-REFS={'customer':'customers','opportunity':'opportunities','job':'jobs','invoice':'invoices','selected':'options'}
+REFS={'customer':'customers','opportunity':'opportunities','job':'jobs','invoice':'invoices','invoice_ref':'invoices','selected':'options'}
 ORDER={e:i for i,e in enumerate(ENTITIES)}
 
 def _schema(c):
+    from .assurance import migrate as migrate_assurance
+    migrate_assurance(c)
+    c.execute('CREATE TABLE IF NOT EXISTS crm_history(id TEXT PRIMARY KEY,source TEXT,branch TEXT,entity TEXT,external_id TEXT,local_id TEXT,updated_at TEXT,payload TEXT,recorded TEXT)')
     c.execute('CREATE TABLE IF NOT EXISTS crm_sources(source TEXT,branch TEXT,entity TEXT,external_id TEXT,local_id TEXT,updated_at TEXT,payload TEXT,PRIMARY KEY(source,branch,entity,external_id))')
     c.execute('CREATE TABLE IF NOT EXISTS crm_stages(token TEXT PRIMARY KEY,branch TEXT,source TEXT,payload TEXT,snapshot TEXT,status TEXT,created TEXT)')
+    c.execute('CREATE INDEX IF NOT EXISTS ix_crm_local ON crm_sources(branch,local_id)')
 
 def _digest(c):
     values={t:[tuple(r) for r in c.execute('SELECT * FROM '+t+' ORDER BY id')] for t in {v[0] for v in ENTITIES.values()}|{'tasks','staff','leads'}}
@@ -72,15 +77,24 @@ def _apply(c,source,branch,records):
                     value=ref['local_id'] if ref else data[field]
                     if not _belongs(c,target,value,branch):raise ValueError('Unknown or cross-branch '+field)
                     data[field]=value
-            for field in ('consent','optout'):
+            for field in ('consent','optout','disputed'):
                 if field in data:
                     if type(data[field]) is not bool:raise ValueError(field+' must be boolean')
                     data[field]=int(data[field])
-            for field in ('amount','cost','total','duration'):
+            for field in ('amount','cost','total','duration','authorized_total'):
                 if field in data and (type(data[field]) is not int or ((field!='amount' or entity!='payments') and data[field]<0)):raise ValueError(field+' must be nonnegative integer cents/minutes (signed payments allowed)')
-            for field in ('created','start','issued','due'):
+            for field in ('created','start','issued','due','source_date'):
                 if data.get(field) and datetime.fromisoformat(data[field]).tzinfo:raise ValueError('Use branch-local timestamps without offsets')
             merged={**(existing or {}),**data}
+            if entity=='billing_evidence':
+                job=one(c,'SELECT * FROM jobs WHERE id=?',(merged.get('job'),))
+                if not job or job['customer']!=merged.get('customer'):raise ValueError('Billing evidence job must belong to same household')
+                if merged.get('classification') not in ('billable','warranty','no_charge','consolidated','uncertain'):raise ValueError('Recognized billing classification required')
+                if merged.get('extras_state','none') not in ('none','approved','unapproved'):raise ValueError('Recognized extras state required')
+                if not merged.get('source_date') or datetime.fromisoformat(merged['source_date'])>datetime.fromisoformat(now(c)):raise ValueError('Valid source date through current clock required')
+                if merged.get('invoice_ref'):
+                    linked=one(c,'SELECT j.customer FROM invoices i JOIN jobs j ON j.id=i.job WHERE i.id=?',(merged['invoice_ref'],))
+                    if not linked or linked['customer']!=job['customer']:raise ValueError('Consolidated invoice must belong to same household')
             if existing:
                 for field in ('customer','opportunity','job','invoice'):
                     if field in data and field in existing and data[field]!=existing[field]:
@@ -161,6 +175,7 @@ def _apply(c,source,branch,records):
                 paid=c.execute('SELECT coalesce(sum(amount),0) FROM payments WHERE invoice=?',(data['invoice'],)).fetchone()[0]
                 c.execute('UPDATE invoices SET status=? WHERE id=?',('paid' if paid==invoice['total'] else 'pending',data['invoice']))
             c.execute('INSERT OR REPLACE INTO crm_sources VALUES(?,?,?,?,?,?,?)',(source,branch,entity,external,local,version,payload))
+            insert(c,'crm_history',id=uuid.uuid4().hex,source=source,branch=branch,entity=entity,external_id=external,local_id=local,updated_at=version,payload=payload,recorded=now(c))
             if entity in ('customers','permissions'):
                 u=one(c,'SELECT * FROM customers WHERE id=?',(local,))
                 if u['optout'] or not u['consent']:c.execute("UPDATE tasks SET status='blocked' WHERE customer=? AND status IN ('pending','scheduled','approved','paused','retry_pending') AND kind IN ('recovery','reminder','renewal','retention','review','collection')",(local,))
@@ -234,8 +249,18 @@ def register(app,scope,Action):
         import sqlite3
         with connect() as c:
             _schema(c);c.commit();c.execute('BEGIN IMMEDIATE');snapshot=_digest(c);c.execute('SAVEPOINT preview')
-            try:changes=_apply(c,source,branch,records);errors=[]
-            except (ValueError,sqlite3.Error) as e:changes=[];errors=[str(e)]
+            try:
+                changes=[];errors=[]
+                for index,record in sorted(enumerate(records),key=lambda pair:ORDER[pair[1]['entity']]):
+                    c.execute('SAVEPOINT preview_row')
+                    try:
+                        change=_apply(c,source,branch,[record])[0]
+                        changes.append({**change,'row':index+1})
+                    except (ValueError,sqlite3.Error) as exc:
+                        c.execute('ROLLBACK TO preview_row')
+                        errors.append(str(exc).replace('Row 1:',f'Row {index+1}:',1))
+                    finally:c.execute('RELEASE preview_row')
+                if errors:changes=[]
             finally:c.execute('ROLLBACK TO preview');c.execute('RELEASE preview')
             token=uuid.uuid4().hex if not errors else None
             if token:insert(c,'crm_stages',token=token,branch=branch,source=source,payload=json.dumps(records),snapshot=snapshot,status='previewed',created=now(c))
@@ -254,7 +279,7 @@ def register(app,scope,Action):
             if stage['status']=='committed':return {'status':'already committed'}
             if _digest(c)!=stage['snapshot']:raise HTTPException(409,'Records changed; preview again')
             records=json.loads(stage['payload'])
-            if any(r['entity'] in ('invoices','payments','options') or r['entity']=='jobs' and any(k in r['data'] for k in ('amount','cost')) for r in records) and body.get('approved') is not True:raise HTTPException(422,'Exact financial batch approval required')
+            if any(r['entity'] in ('invoices','payments','options','billing_evidence') or r['entity']=='jobs' and any(k in r['data'] for k in ('amount','cost')) for r in records) and body.get('approved') is not True:raise HTTPException(422,'Exact financial batch approval required')
             changes=_apply(c,stage['source'],branch,records)
             c.execute("UPDATE crm_stages SET status='committed' WHERE token=?",(stage['token'],))
             insert(c,'audit',id='CRM-'+uuid.uuid4().hex,customer=None,created=now(c),actor=role,action='crm_commit',detail=json.dumps({'token':stage['token'],'branch':branch,'rows':len(changes)}),status='complete')

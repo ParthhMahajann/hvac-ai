@@ -13,4 +13,8 @@ def migrate():
             option TEXT NOT NULL REFERENCES options(id),
             evidence TEXT NOT NULL REFERENCES interactions(id), created TEXT NOT NULL)''')
         migrate_outreach(c)
+        from .assurance import migrate as migrate_assurance
+        from .crm import _schema
+        migrate_assurance(c)
+        _schema(c)
         c.execute("INSERT OR REPLACE INTO meta(key,value) VALUES ('schema','3')")

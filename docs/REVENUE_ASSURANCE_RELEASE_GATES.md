@@ -1,0 +1,19 @@
+# Commercial release gates
+
+The upgrade is a locally exercised fictional demonstration. Commercial release remains blocked. Passing synthetic tests does not establish population safety, buyer demand, legal compliance, real integrations or incremental financial value.
+
+| Gate | Current evidence | What remains |
+|---|---|---|
+| Local deterministic finance and permission controls | Regression, UI, concurrency, restart and backup evidence in TEST_REPORT.md | Maintain regression coverage; reconcile any new source contract before accepting it |
+| Useful local AI | Real existing Qwen2.5 runtime benchmark: 8/16 category matches, 3/16 current-message citations | Fresh separately labeled development/evaluation sets, improved relevant evidence and abstention; model gate not passed |
+| Human quality/productivity | Blank independent worksheet and runbook; no fabricated measurements | Experienced operator blind labels, adjudication, actual review/correction time and cost/case; no parity claim |
+| Independent client demonstration | Automated desktop/mobile flows and planned presenter scripts | Parth/Harsh second-operator timed ten-minute rehearsal, usability sign-off and buyer understanding |
+| Contractor/source authorization | Fictional export contracts only | Written access/data-processing terms, masked mapping, reconciliation of missing/duplicate revisions and consolidated allocation, contractual approved price/extras, permission freshness and retention rules |
+| Provider/security readiness | Loopback simulator only, office role and branch tests | Separately authorized sandbox/provider auth, actual identity and tenant isolation, threat/security/privacy/license/dependency review, jurisdiction-specific contact review; no live enable switch added |
+| Operations and economics | Configurable $650 30-day / $599 continuation hypotheses, sensitivity and recorded-time fields | Buyer scope/price acceptance, responsible staff, support hours, stop/incident procedures, backup/restore ownership, measured onboarding/ongoing effort, CAC and actual margin |
+| Real proof of value | Existing frozen synthetic cohort reports with withholding | Authorized supervised pilot; day-30/day-60 complete outcomes/refunds/costs, meaningful comparison and uncertainty, no guaranteed lift |
+| Platform/device/offline | Local browser external-request interception and native Windows tests | Independent disconnected-machine rehearsal; new Ubuntu upgrade execution, physical microphone/speaker if using old voice features; formal accessibility review |
+
+First buyer validation should establish source completeness and permission provenance before contact; whether the two queues save office effort versus the buyer's native CRM; who owns billing disputes and missing paperwork; willingness to pay with actual fulfillment costs; and whether measured net contribution justifies continuation. Human approval is required for outreach and financial changes.
+
+Explicitly deferred: new telephony/voice work, dispatch replacement, payment processing, broad CRM replacement, live providers, real warranty submissions, public deployment, autonomous billing, arbitrary AI tools, and commercial claims of human equivalence or guaranteed recovery. Existing supporting demo modules are retained for regression, not expanded into the paid offer.

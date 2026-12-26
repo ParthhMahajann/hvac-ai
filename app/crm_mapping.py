@@ -2,8 +2,8 @@
 import csv
 import io
 
-INTEGER_FIELDS={'amount','cost','total','duration'}
-BOOLEAN_FIELDS={'consent','optout','allowed'}
+INTEGER_FIELDS={'amount','cost','total','duration','authorized_total'}
+BOOLEAN_FIELDS={'consent','optout','allowed','disputed'}
 META_FIELDS={'external_id','updated_at','local_id'}
 
 def parse_files(files, entities):
@@ -31,6 +31,9 @@ def parse_files(files, entities):
                     data={target:row[header] for header,target in mapping.items() if target}
                     external=data.pop('external_id');updated=data.pop('updated_at');local=data.pop('local_id',None)
                     for key,value in list(data.items()):
+                        if entity=='billing_evidence' and key in ('authorized_total','invoice_ref') and value=='':
+                            # Optional unknown amounts/references are absent, never invented zero/empty FK.
+                            data.pop(key);continue
                         if key in INTEGER_FIELDS:
                             if not value or not value.lstrip('-').isdigit():raise ValueError(key+' requires integer cents/minutes; decimal dollars are not converted')
                             data[key]=int(value)

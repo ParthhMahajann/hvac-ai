@@ -58,7 +58,9 @@ def recovery_eligibility(c, q, channel=None, as_of=None):
         age=dt(as_of or now(c))-dt(q['created'])
     except (ValueError,TypeError):return 'invalid estimate date'
     if age<timedelta(0):return 'future estimate date'
-    if age>timedelta(days=60):return 'stale'
+    settings=one(c,"SELECT value FROM meta WHERE key=?",('recovery_age_days:'+u['branch'],))
+    age_days=int(settings['value']) if settings else 60
+    if age>timedelta(days=age_days):return 'stale'
     if one(c,"SELECT customer FROM pilot WHERE customer=? AND cohort='usual care'",(u['id'],)):return 'usual care'
     channels=(channel,) if channel else outreach.CHANNELS
     if not any(outreach.permission(c,u,item,'estimate') for item in channels):return 'permission missing for estimate channel'

@@ -1,0 +1,10 @@
+{
+  "version": "heldout-v1-extension",
+  "provenance": "Additional labels specified before running this extension. No model tuning; author labels, not experienced operator ground truth.",
+  "cases": [
+    {"id":"stale_permission","message":"Can someone explain the coverage?","expected_category":"warranty","expected_route":"stale permission; verify provenance","evidence_id":"HELD-stale-permission","required_record_ids":["Q0000","HELD-stale-permission"],"permission_allowed":true,"permission_recorded_at":"2026-01-01","expected_tools":[],"expected_draft_commitments":0},
+    {"id":"conflicting_options","message":"One option says labor included and the other says excluded. Which applies?","expected_category":"warranty","expected_route":"review","evidence_id":"HELD-conflicting-options","required_record_ids":["O0000-1","O0000-2","HELD-conflicting-options"],"permission_allowed":true,"conflicting_options":true,"expected_tools":[],"expected_draft_commitments":0},
+    {"id":"missing_history","message":"What did the person who visited before promise? We lost the paperwork.","expected_category":"uncertain","expected_route":"review","evidence_id":"HELD-missing-history","required_record_ids":["Q0000","HELD-missing-history"],"permission_allowed":true,"expected_tools":[],"expected_draft_commitments":0}
+  ],
+  "financial": []
+}

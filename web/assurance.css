@@ -1,0 +1,13 @@
+/* A reconciler's worksheet: explicit categories, quiet surfaces, tabular amounts. */
+.ra-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:white;border:1px solid var(--line);margin-bottom:22px;border-radius:8px;overflow:hidden}
+.ra-summary>div{padding:20px;border-left:1px solid var(--line)}
+.ra-summary>div:first-child{border-left:5px solid var(--teal)}
+.ra-summary>div:nth-child(2){background:#fff8ed}
+.ra-summary h2{margin-bottom:20px}.ra-summary dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:14px 8px;align-items:baseline}
+.ra-summary dt{font-size:13px;color:var(--muted)}.ra-summary dd{margin:0;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.ra-summary p{margin:20px 0 0;font-size:12px;max-width:55ch}
+.ra-queue .tablewrap{position:relative}
+.ra-queue table{min-width:850px}.ra-queue td:first-child{min-width:140px}.ra-queue td:nth-child(2){min-width:135px;white-space:nowrap}
+.ra-queue label{margin:0;display:flex;flex-direction:column;gap:6px}.ra-queue table{white-space:normal;font-size:13px}.ra-queue th{cursor:default}.ra-queue td{vertical-align:top;max-width:280px}.ra-queue td small,.ra-queue td strong{display:block;margin-top:6px;overflow-wrap:anywhere}.ra-queue td strong{font-size:17px}.ra-queue td small{color:var(--muted)}.ra-reason{min-width:240px}.ra-queue .tablewrap{max-height:490px;overflow:auto}.ra-queue thead{position:sticky;top:0}.ra-method,.ra-case{margin-top:20px}.ra-method>summary{font-size:16px;cursor:pointer}.ra-case{scroll-margin-top:80px}.ra-case details{margin-top:22px}.ra-case .log p{overflow-wrap:anywhere}.ra-case .log>div{min-width:0}
+@media(max-width:1150px){.ra-summary{grid-template-columns:1fr}.ra-summary>div{border-left:0;border-top:1px solid var(--line)}.ra-summary>div:first-child{border-top:0}.ra-summary dl{gap:9px}.ra-summary>div{padding:16px}.ra-summary p{margin-top:12px}}
+@media(max-width:600px){.ra-summary dd{font-size:18px}.ra-queue{padding:12px}.ra-case{padding:14px}.ra-case .log{flex-direction:column}.ra-queue input[type=search]{min-width:0;width:100%}.ra-queue .toolbar{align-items:stretch}.ra-queue .toolbar label{width:100%}}

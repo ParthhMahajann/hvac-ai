@@ -1,5 +1,7 @@
 # HVAC Revenue Operations
 
+[Revenue assurance upgrade](docs/REVENUE_ASSURANCE_SPEC.md): unified estimate/billing exception queue, source-backed financial reconciliation, draft-only decisions and honest outcome reporting. Start a **new isolated** session with `.\start-assurance.ps1`; open the printed loopback URL with `/?view=assurance`, choose Charlotte / owner, then Start session. [Operator runbook](docs/REVENUE_ASSURANCE_RUNBOOK.md), [quality benchmark](docs/REVENUE_ASSURANCE_QUALITY.md), [commercial gates](docs/REVENUE_ASSURANCE_RELEASE_GATES.md). Original data/history are preserved; no external integrations are activated.
+
 [Competitive rebuild delivery](docs/REBUILD_DELIVERY.md): current results, workbench/CSV mapping, safe isolated launch, pilot economics and release blockers. Final suite: 79 passed; fresh model and commercial acceptance remain open.
 Local-only fictional demonstration for independent residential HVAC contractors. No real provider connections.
 

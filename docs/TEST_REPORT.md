@@ -1,3 +1,35 @@
+## 2026-12-26 revenue assurance execution evidence
+
+Branch `feature/revenue-assurance` from baseline `5062072`. The only initial untracked file was the new authoritative prompt, checkpointed before work. Existing database files were never selected for app/test imports or reset. Before/after SHA-256 manifests are under `data/revenue-assurance/`; final preservation comparison is recorded at delivery. Prior statements about an absent Git repository are historical and superseded.
+
+| Command / check | Observed result | Evidence |
+|---|---|---|
+| Baseline `python -m pytest -q` | 79 passed in 117.04s | `data/revenue-assurance/baseline-suite.log` |
+| New tests before initial implementation | 6 failed in 17.28s | `before-implementation.log` |
+| Initial contract/queue acceptance | 6 passed in 41.67s | `targeted-2.log` |
+| CRM + extended assurance tests | 17 passed in 101.23s | `contracts-extended.log` |
+| Complete intermediate suite | 88 passed in 246.45s | `full-suite.log` |
+| Complete source-reconciliation suite | 90 passed in 207.84s | `final-suite.log` |
+| Template replay and builder guard | 2 passed in 7.74s after optional-CSV fix | `csv-template-fixed.log` |
+| `node --check web/app.js`, `web/recovery.js`, `web/assurance.js`, `web/media.js` | Passed | Repeated at finalization |
+| `python tests/browser_assurance.py` | Passed 1366×768, 1920×1080, 390×844; zero page errors/external requests | `data/assurance-browser-96nngs3s/evidence.json` |
+| `python tests/browser_assurance.py --live-model` | Actual local inference + same UI approval/reply/export flow passed; zero page errors/external requests | `data/assurance-browser-geoyiolt/evidence.json` |
+| `python tests/browser_scenarios.py` | A–G at both laptop sizes, zero page errors/external requests | `data/browser-scenarios/evidence.json`, `regression-scenarios.log` |
+| `python tests/browser_rebuild.py` | Mapping, stale in-flight preview, recovery filters/export and role/branch checks passed | `data/rebuild-browser-nz3x9x1s/evidence.json` |
+| `python tests/assurance_operability.py` | Native stop/start retained case status/revision/note/audit; scan replay deduped; SQLite backup/restored clone and integrity/FKs passed | `data/assurance-operability-jjnmjta0/evidence.json` |
+| `python tests/assurance_quality.py` + `--extension` | Existing runtime live 10/19 category matches vs baseline 8/19; routing 19/19; owned citations 19/19 but current-message citations only 3/19; zero bounded-draft commitments; 5/5 financial labels | `data/assurance-quality-x7j2u6ow/evidence.json`, `data/assurance-quality-zxu5bucm/evidence.json` |
+| `python tests/check_assurance_instance.py` | Running review URL, health, source-backed totals, three viewports passed | `data/revenue-assurance/launch-check.log`, review directory `launch-check.json` |
+
+All bare log names above are relative to `data/revenue-assurance/`. Later final suite and manifest results are recorded in the delivery checkpoint; no unfinished run is a pass.
+
+Independent expected checks include $9000 once per three-option decision; $800 missing invoice; $0 warranty exclusion; $1000 − ($600 − $100) = $500 balance and net; separate $200 approved-charge gap; UNKNOWN extras/history; consolidated invoice exclusion; dispute overlap; stale reply/permission/option invalidation; branch/role/direct API checks; source revision history; atomic repeated/concurrent imports and scan deduplication. Manual case resolution does not remove financial exposure. A reconciled source clears even a previously resolved gap. The final template test replays all five CSV entities against the original JSON batch, including absent optional amount/invoice link.
+
+Observed performance: fallback initial assurance render 1.844s, analysis UI cycle 2.877s, app RSS 72,990,720 bytes (Chrome/model excluded). Live-model UI render 2.490s and analysis cycle 25.177s, app RSS 73,109,504 bytes. Native startup/restart 1.247s/1.221s. Review launch reported 0.78s before final restart. Existing workbench login 1.313s and workbench 1.161s. These are individual laptop samples, some under concurrent verification; no general latency SLA. Model held-out latency and failure examples are in REVENUE_ASSURANCE_QUALITY.md. Cold model startup and complete model memory were not measured.
+
+Failures retained honestly: initial fixture inserted consolidated FK before its invoice (test fixture fixed); initial mobile overflow and hidden-label page growth (positioned scroll container fixed); new browser's premature source-change assertion and ambiguous source search selector (harness waits/selectors fixed); semantic preview first-error behavior and missing expiry (fixed with failing regressions); resolved-gap stale exposure (one test failed in 8.49s before fix); optional empty CSV amount rejected (one test failed in 5.81s before fix). No failure log was overwritten as a pass.
+
+No real providers, messages, bookings, charges, customer data, accounts or deployments. Browser routing only permits the loopback application; this does not establish OS-level disconnected operation. Model output remains weak on ambiguity, malicious text and evidence relevance; deterministic human review contains effects. No independent operator, human timing/parity or commercial acceptance is claimed. See REVENUE_ASSURANCE_RELEASE_GATES.md.
+
 # Test report — 2026-12-18
 
 ## 2026-12-26 competitive rebuild final checks
