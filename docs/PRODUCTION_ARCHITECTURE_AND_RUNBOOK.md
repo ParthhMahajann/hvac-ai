@@ -11,3 +11,14 @@ Operations: Harsh owns deployment and backup; Parth owns contractor approval and
 Rollback: pause worker and provider credentials, preserve restricted incident evidence, revert application version, validate schema compatibility on a restored clone and reconcile intervening authorized events before switching traffic. Never overwrite a source export. Rotate compromised secrets and revoke sessions. Agree recovery time and recovery point with buyer; exercise restore and access revocation before activation. Retention owner deletes tenant exports and derived records after contractual expiry, records deletion evidence, expires backups on agreed schedule and reapplies deletion records after restore.
 
 Budget hypothesis for one test tenant: 1 worker, 2 CPU cores, 4 GB memory, encrypted backups, $20–80/month infrastructure plus measured support time. Vendor quotes and load tests pending. Any hosted inference requires separate billing, data-processing terms, service identity, tenant isolation, rate limits, cost alerts and written activation. No live deployment has been performed.
+
+```mermaid
+flowchart LR
+    A[Authorized masked export] --> B[Encrypted tenant intake]
+    B --> C[Isolated worker and database]
+    D[Identity provider and MFA] --> E[Tenant scoped reviewer API]
+    E --> C
+    C --> F[Restricted audit and backup storage]
+    E --> G[Human approved evidence report]
+```
+This diagram describes the proposed hosted deployment. Activation requires the release matrix approvals.

@@ -1,3 +1,17 @@
+## Commercial finalization checkpoint — 2026-12-26
+
+Dedicated branch feature/commercial-pilot-finalization descends from 93775f3. Correctness checkpoint 53320a5 repairs future receipt cutoff disagreement and filters daily open work. Package checkpoint 8a2c82b adds downloadable 32-row onboarding templates, commercial materials and frozen evaluation. Final follow-up exposes latest evidence before raw records, exact recipient preview and a day-91 email-denial regression with fresh SMS.
+
+Verified suite in data/commercial/suite-final.log passed 102 tests in 260.78s. Subsequent tests/test_commercial.py passed 3 tests in 19.56s, including the added selected-channel case. A further full release run is recorded separately. Python compilation and JavaScript syntax passed. Chrome assurance acceptance passed at 1366, 1920 and 390 widths with zero page errors or external requests. Latest render 1.832s and fallback review 1.870s. A–G, mapping and native restart/backup checks are retained in data/commercial. Keyboard template download and channel previews were exercised. Contrast sampling identified queue headers at 4.37 and prompted a darker header color.
+
+Fresh frozen fallback benchmark routed 100/100 cases, abstained 100/100, matched categories 10/100 and cited current evidence 0/100. Independent exact financial labels passed 10/10. Prior Terra 19/19 is historical small-sample evidence. No new Terra inference was run. Human timing and independent labels remain open. Before/after preservation manifest matched 162 existing database files.
+
+Local review URL http://127.0.0.1:8097/?view=assurance returned HTTP 200. Select Charlotte / owner. Fresh launch command is .\start-assurance.ps1 -Port 8093. Current isolated run path is in data/commercial/run-dir.txt. All data and integrations are fictional or simulated.
+
+Buyer readiness is 5/10 using RELEASE_READINESS_MATRIX.md. Sales demo GO. Actual paid intake NO-GO until signed scope/data authority, secure isolated workspace, authorized exports and a named reviewer. Always-on production NO-GO pending identity/isolation, operational acceptance and measured outcomes. Proposed $200 diagnostic and 25-work-order cap are new commercial hypotheses. Existing $650 pilot and $599 continuation remain configurable hypotheses. No buyer acceptance is evidenced.
+
+Complete package is deliverables/commercial/README.md. Operator walkthrough is deliverables/commercial/demo-guide.md. Deployment design and incident/restore procedure are in PRODUCTION_ARCHITECTURE_AND_RUNBOOK.md. Next commercial action requires authorized owner discovery and a timed independent office-manager comparison.
+
 ## Revenue assurance final checkpoint — 2026-12-26
 
 Implemented the focused local estimate/billing queue and evidence dashboard; final backend **92 passed in 197.53s**. New Chrome workflow passed in fallback and actual local-model modes at 1366/1920/390 widths; A–G and mapping regressions passed. Native restart/backup passed. Review URL http://127.0.0.1:8093/?view=assurance is verified using a new isolated fictional database; Charlotte / owner. All 21 preserved root DB hashes unchanged. Implementation commit 6b03bae on feature/revenue-assurance. See REVENUE_ASSURANCE_DELIVERY.md, RUNBOOK, QUALITY and RELEASE_GATES, plus REVENUE_ASSURANCE_EVIDENCE.json. Model quality is insufficient (10/19 category matches; 3/19 current-message citations), human timing/independent operator absent, commercial release BLOCKED. Historical checkpoints below remain dated evidence.

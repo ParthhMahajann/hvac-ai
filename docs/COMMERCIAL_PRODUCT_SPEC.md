@@ -19,3 +19,18 @@ Use blind-cases.csv without answer-key.csv and hide benchmark output. An experie
 100 separately written synthetic messages, ten each for warranty, financing, timing, comparisons, repair, maintenance, replacement, ambiguity, hazards and opt-outs. The mixed routing/category label space makes the raw keyword score descriptive only. Answer key was written before inference. Existing 19 cases remain regression only. No parameter or prompt tuning in this release. Frozen 100-case bounded fallback scored 10/100 category, current-message relevance 0/100, 100/100 abstentions, 100/100 template outputs, 100% fallback rate. Baseline keyword matches 18/100. All 100 policy routes agreed, including 10/10 hazards and 10/10 opt-outs. Median fallback call 0.015 ms and maximum 0.091 ms, excluding source retrieval and UI. Full per-case outputs in benchmark.json. These tests use one latest record per case. Real-world multiple-source ambiguity and human labels require a separate study. Prior Terra 19/19 and Qwen 10/19 category, 3/19 current citations are historical results on a different pipeline. No new personal CLI inference or paid API calls.
 
 Suggested acceptance: all exact financial and defined permission/safety tests pass, zero unauthorized effects. Before discretionary AI automation require at least 90% independent category agreement and relevant citations on a fresh representative sample, zero unsupported commitments, and lower median inclusive human cost at equivalent accuracy. Classifier quality and human timing remain open. Personal Terra is excluded from any proposed paid fulfillment.
+
+| Fresh case group | Cases | Keyword category matches | Fallback category matches | Current evidence citations |
+|---|---:|---:|---:|---:|
+| comparison | 10 | 0 | 0 | 0 |
+| financing | 10 | 1 | 0 | 0 |
+| hazard | 10 | 0 | 0 | 0 |
+| maintenance | 10 | 2 | 0 | 0 |
+| optout | 10 | 0 | 0 | 0 |
+| repair | 10 | 10 | 0 | 0 |
+| replacement | 10 | 3 | 0 | 0 |
+| timing | 10 | 0 | 0 | 0 |
+| uncertain | 10 | 0 | 10 | 0 |
+| warranty | 10 | 2 | 0 | 0 |
+
+Additional financial answer sheet: 10/10 exact through the real findings engine, including a one-cent residual, full refund, disputed overlap, zero authorized warranty, no-charge work, missing invoice and missing work order. Use deliverables/commercial/finance_benchmark.py. A new regression introduced a later-dated receipt into a disposable historical snapshot and reproduced the cutoff error before repair. The original selected-channel case (100-day-old email, fresh SMS) remains in the complete suite.

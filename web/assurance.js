@@ -37,6 +37,19 @@ async function assuranceDetail(id){
       (x.proposal?'<div class="callout"><h3>'+esc(x.proposal.mode)+' recommendation</h3><p>'+esc(x.proposal.category)+' / '+esc(x.proposal.uncertainty)+' uncertainty / '+esc(x.proposal.action)+'</p><p>'+esc(x.proposal.draft)+'</p><p>Evidence: '+esc(x.proposal.evidence.join(', '))+'</p><p>'+esc(x.proposal.reason)+'</p></div>':'<p>Staff must verify source facts before a decision.</p>')+
       '<div class="formgrid"><label>Responsible role<select id="raOwner">'+['manager','advisor','owner'].map(role=>'<option '+(role===x.owner?'selected':'')+'>'+role+'</option>').join('')+'</select></label><label>Decision<select id="raDecision"><option value="evidence">Record review evidence</option><option value="assign">Assign responsible role</option><option value="approve">Approve callback draft only</option><option value="reject">Reject / suppress</option><option value="resolve">Resolve case</option><option value="wait">Wait for reply</option></select></label></div><label for="raNote">Verification, decision or resolution evidence</label><textarea id="raNote" placeholder="Record what was checked and what remains unknown"></textarea><div class="formgrid"><label>Actual total staff seconds (optional)<input id="raSeconds" type="number" min="1" step="1" placeholder="Leave blank if unmeasured"></label><label>Included AI correction seconds<input id="raCorrection" type="number" min="0" step="1" value="0"></label></div><label>Callback channel<select id="raChannel"><option value="email">Email</option><option value="sms">SMS</option></select></label><p id="raRecipient"></p><p>Exact safe draft: Please arrange an advisor callback.</p><label><input id="raConfirmed" type="checkbox"> I verified the latest evidence, unknown terms and exact recipient/channel/purpose for this draft</label><button class="primary" data-ra="decision">Record decision</button><p>Approval records a draft only. No delivery, invoice or charge is created.</p>'+
       (x.approval?'<h3>Recorded exact approval</h3><pre>'+esc(JSON.stringify(x.approval,null,2))+'</pre>':'')+'<details open><summary>Source evidence</summary><pre>'+esc(JSON.stringify(r.source,null,2))+'</pre></details><details open><summary>Timestamped case audit</summary>'+r.events.map(e=>'<div class="log"><div><b>'+esc(e.action)+'</b> '+esc(e.actor)+'<p>'+esc(e.detail)+'</p></div><small>'+esc(e.created)+'</small></div>').join('')+'</details></section>';
+    const source=r.source;
+    const evidence=document.createElement('div');
+    evidence.className='callout';
+    if (x.workflow==='estimate') {
+        const inbound=(source.interactions||[]).filter(m=>m.direction==='inbound');
+        const latest=[...inbound,...(source.calls||[])].sort((a,b)=>b.created.localeCompare(a.created))[0];
+        evidence.innerHTML='<h3>Latest customer evidence</h3><p>'+esc(latest?.message||latest?.transcript||source.quote?.evidence||'Missing customer history')+'</p><small>'+esc(latest?.id||source.quote?.id)+' · '+esc(latest?.created||source.quote?.created)+'</small>';
+    } else if(source.invoice) {
+        evidence.innerHTML='<h3>Invoice reconciliation</h3>'+kv({invoice:source.invoice.id,issued:source.invoice.issued,total:money(source.invoice.total),net_receipts:money(source.net_collected_cents),balance:money(source.balance_cents)});
+    } else {
+        evidence.innerHTML='<h3>Work order evidence</h3>'+kv({work_order:source.billing_evidence?.work_order||'UNKNOWN',authorization:source.billing_evidence?.authorization_ref||'UNKNOWN',source_date:source.billing_evidence?.source_date||'UNKNOWN'});
+    }
+    $('#raDetail h2').after(evidence);
     const recipientPreview=()=>{
         const channel=$('#raChannel').value;
         const recipient=r.source.contact?.[channel==='sms'?'phone':'email'];

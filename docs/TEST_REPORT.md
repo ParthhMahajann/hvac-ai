@@ -1,3 +1,17 @@
+## Commercial finalization checkpoint — 2026-12-26
+
+Dedicated branch feature/commercial-pilot-finalization descends from 93775f3. Correctness checkpoint 53320a5 repairs future receipt cutoff disagreement and filters daily open work. Package checkpoint 8a2c82b adds downloadable 32-row onboarding templates, commercial materials and frozen evaluation. Final follow-up exposes latest evidence before raw records, exact recipient preview and a day-91 email-denial regression with fresh SMS.
+
+Verified suite in data/commercial/suite-final.log passed 102 tests in 260.78s. Subsequent tests/test_commercial.py passed 3 tests in 19.56s, including the added selected-channel case. A further full release run is recorded separately. Python compilation and JavaScript syntax passed. Chrome assurance acceptance passed at 1366, 1920 and 390 widths with zero page errors or external requests. Latest render 1.832s and fallback review 1.870s. A–G, mapping and native restart/backup checks are retained in data/commercial. Keyboard template download and channel previews were exercised. Contrast sampling identified queue headers at 4.37 and prompted a darker header color.
+
+Fresh frozen fallback benchmark routed 100/100 cases, abstained 100/100, matched categories 10/100 and cited current evidence 0/100. Independent exact financial labels passed 10/10. Prior Terra 19/19 is historical small-sample evidence. No new Terra inference was run. Human timing and independent labels remain open. Before/after preservation manifest matched 162 existing database files.
+
+Local review URL http://127.0.0.1:8097/?view=assurance returned HTTP 200. Select Charlotte / owner. Fresh launch command is .\start-assurance.ps1 -Port 8093. Current isolated run path is in data/commercial/run-dir.txt. All data and integrations are fictional or simulated.
+
+Buyer readiness is 5/10 using RELEASE_READINESS_MATRIX.md. Sales demo GO. Actual paid intake NO-GO until signed scope/data authority, secure isolated workspace, authorized exports and a named reviewer. Always-on production NO-GO pending identity/isolation, operational acceptance and measured outcomes. Proposed $200 diagnostic and 25-work-order cap are new commercial hypotheses. Existing $650 pilot and $599 continuation remain configurable hypotheses. No buyer acceptance is evidenced.
+
+Complete package is deliverables/commercial/README.md. Operator walkthrough is deliverables/commercial/demo-guide.md. Deployment design and incident/restore procedure are in PRODUCTION_ARCHITECTURE_AND_RUNBOOK.md. Next commercial action requires authorized owner discovery and a timed independent office-manager comparison.
+
 ## Final revenue assurance release checkpoint — 2026-12-26
 
 `python -m pytest -q`: **92 passed in 197.53s**, no reported failures/skips (`data/revenue-assurance/release-suite.log`). Earlier guard suite 91 passed in 200.20s. Four JavaScript syntax checks and Python compile passed again (`static-checks.json`). Current reviewed source is implementation commit 6b03bae plus documentation/evidence follow-up. Final URL check after source reload passed (`release-launch-check.log`), app health HTTP 200 on loopback 8093, zero browser errors/external requests across three viewports; screenshots visually inspected. Current review launch 0.67s. Preserved root DB files: 21/21 equal SHA-256 (`preservation-check.json`). Source/template isolation checks include reserved/existing DB refusal and complete five-entity CSV replay.
