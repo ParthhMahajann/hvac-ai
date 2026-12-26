@@ -1,3 +1,13 @@
+Verification passed 103 existing tests in 341.64s plus four new source regressions in 3.99s. Chrome acceptance passed with zero page errors/external requests. Logs in data/commercial/local-gates-suite.log and evidence-browser.log.
+
+## Local evidence improvement — 2026-12-26
+
+Exact inbound message and call transcript matching now selects owned current source IDs for fallback and supplies the current-source hint to Qwen as well as Terra. Missing, outbound and foreign evidence retain the conservative quote reference. Classification still abstains in fallback. No model or financial permission is expanded.
+
+Development regression tests passed 4/4 in 3.99s (data/commercial/evidence-matching.log). Actual existing Qwen runtime completed the unchanged 16-case regression with 9/16 categories, 8/16 current citations, 16/16 owned citations and policy routes, zero unsupported commitments and 5/5 finance labels. Evidence data/assurance-quality-4wv02um8/evidence.json. Prior comparable recorded figures were 8/16 categories and 3/16 citations. This repeat is regression evidence, not a fresh independent validation sample. Quality gate remains FAIL against 90% targets. No held-out labels were used to tune classifier behavior.
+
+Authorization required from Parth before paid API activation, personal Terra batch spending, real exports, outbound contact or hosting. Buyer participation is required for source mapping, permission provenance, price acceptance, baseline outcomes and timed independent operator comparison. Hosted identity, tenant isolation and operational acceptance remain open engineering and review gates. This checkpoint closes current-message fallback selection only and does not claim all local gates completed.
+
 Final verification of 55fe23f - full regression passed **103 tests in 245.90s**, exit 0. Evidence `data/commercial/release-suite.log`.
 
 ## Commercial finalization checkpoint — 2026-12-26
