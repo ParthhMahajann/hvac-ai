@@ -35,3 +35,7 @@ SQLite uses `data/demo.db` by default with WAL and foreign keys. Fresh seeds wri
 Run `python -m pytest -q` and `node --check web/app.js`. The Windows Chrome harnesses `tests/browser_smoke.py`, `tests/browser_flagship.py` and `tests/browser_scenarios.py` each select a disposable database before importing the app. See [test report](docs/TEST_REPORT.md) and [demo runbook](docs/DEMO_RUNBOOK.md).
 
 
+
+## Personal Codex Terra demonstration (no API billing)
+
+Use `./start-assurance.ps1 -CodexDemo` for the owner's explicitly initiated, fictional-only Codex review. Select Charlotte / owner and Review with GPT-6.1 Terra. Existing local fallback remains; for production this is NOT an authorized shared subscription backend. See [Codex Terra demo](docs/CODEX_TERRA_DEMO.md).

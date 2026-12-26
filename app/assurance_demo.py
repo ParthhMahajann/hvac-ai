@@ -19,6 +19,9 @@ def prepare():
     if committed.status_code!=200:raise RuntimeError(str(committed.json))
     scan=client.post('/api/assurance/scan',json={})
     if scan.status_code!=200:raise RuntimeError(str(scan.json))
+    from . import codex_provider
+    from .db import connect
+    with connect() as c:codex_provider.mark_ready(c)
     print('Prepared fictional assurance database:',target)
     print('Imported',len(batch['records']),'records; cases',scan.json['cases_scanned'])
 

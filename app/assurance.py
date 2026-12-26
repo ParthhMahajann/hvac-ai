@@ -9,7 +9,7 @@ from flask import request, Response
 from .db import connect, rows, one, insert, now, dt, stamp
 from .http_local import Depends, HTTPException
 from .exports import safe_row
-from . import agents, outreach
+from . import agents, outreach, codex_provider
 from .policy import recovery_eligibility, safety_risk, requests_suppression
 from .reports import pilot_report
 
@@ -46,6 +46,12 @@ def sources(c,ids,branch):
     return rows(c,'SELECT * FROM crm_sources WHERE branch=? AND local_id IN ('+','.join('?' for _ in ids)+') ORDER BY entity,external_id',(branch,*ids)) if ids else []
 
 
+def fresh_permission(c, p):
+    if not p:return False
+    try:return timedelta(0)<=dt(now(c))-dt(p['recorded_at'])<=timedelta(days=90)
+    except (ValueError,TypeError,KeyError):return False
+
+
 def findings(c,branch):
     for q in rows(c,'SELECT q.* FROM opportunities q JOIN customers u ON u.id=q.customer WHERE u.branch=?',(branch,)):
         context=agents.get_context(c,q['id'],branch)
@@ -58,10 +64,7 @@ def findings(c,branch):
         context['age_window']=one(c,"SELECT value FROM meta WHERE key=?",('recovery_age_days:'+branch,)) or {'value':'60'}
         if policy=='eligible':
             grants=[p for p in context['permissions'] if p['allowed'] and p['purpose']=='estimate' and outreach.permission(c,context['contact'],p['channel'],'estimate')==p['recipient']]
-            def fresh_permission(p):
-                try:return timedelta(0)<=dt(now(c))-dt(p['recorded_at'])<=timedelta(days=90)
-                except (ValueError,TypeError):return False
-            if not any(fresh_permission(p) for p in grants):policy='stale permission; verify provenance'
+            if not any(fresh_permission(c,p) for p in grants):policy='stale permission; verify provenance'
         texts=[q['evidence'] or '']+[m['message'] or '' for m in context['interactions'] if m['direction']=='inbound']+[m['transcript'] or '' for m in context['calls']]
         if any(safety_risk(t) for t in texts):policy='safety escalation'
         elif any(requests_suppression(t) for t in texts):policy='opted out'
@@ -229,20 +232,28 @@ def register(app,scope):
         allowed(s)
         with connect() as c:
             c.execute('BEGIN IMMEDIATE');scan(c,s[0]);case=getcase(c,id,s)
-            return {'case':unpack(case),'source':json.loads(case['source']),'events':rows(c,'SELECT * FROM assurance_events WHERE case_id=? ORDER BY rowid',(id,))}
+            return {'case':unpack(case),'source':json.loads(case['source']),'events':rows(c,'SELECT * FROM assurance_events WHERE case_id=? ORDER BY rowid',(id,)),'codex_demo_available':s[1]=='owner' and codex_provider.enabled(c)}
 
     @app.post('/api/assurance/case/{id}/analyze')
     def assurance_analyze(id,s=Depends(scope)):
-        allowed(s);body()
+        allowed(s);b=body();provider=b.get('provider','local');use_codex=provider=='codex'
+        if provider not in ('local','codex'):raise HTTPException(422,'Unknown review provider')
+        if use_codex and (s[1]!='owner' or b.get('confirmed_demo') is not True):raise HTTPException(403,'Personal owner demo and explicit fictional-data confirmation required')
         with connect() as c:
-            c.execute('BEGIN IMMEDIATE');scan(c,s[0]);case=getcase(c,id,s)
+            c.execute('BEGIN IMMEDIATE')
+            if use_codex and not codex_provider.enabled(c):raise HTTPException(403,'Use a fresh explicitly enabled personal Codex demo')
+            scan(c,s[0]);case=getcase(c,id,s)
             if case['workflow']!='estimate' or case['bucket']!='estimate':raise HTTPException(409,'Only eligible estimates can be analyzed')
+            if use_codex:
+                customer=one(c,'SELECT email FROM customers WHERE id=?',(case['customer'],))
+                if not customer or not str(customer.get('email') or '').lower().endswith('.test'):raise HTTPException(403,'Codex demo requires fictional .test household')
             context=agents.get_context(c,case['record_id'],s[0])
             source=json.loads(case['source'])
             latest=[(m['created'],m['message']) for m in context['interactions'] if m['direction']=='inbound']+[(m['created'],m['transcript']) for m in source['calls']]
             message=max(latest,key=lambda x:x[0])[1] if latest else context['quote']['evidence']
             context['source_ids'] += [m['id'] for m in source['calls']]
-        result=agents.analyze(context,message)
+            if use_codex:context['calls']=source['calls']
+        result=agents.analyze(context,message,codex_demo=use_codex) if use_codex else agents.analyze(context,message)
         with connect() as c:
             c.execute('BEGIN IMMEDIATE');scan(c,s[0]);current=getcase(c,id,s)
             if current['revision']!=case['revision']:raise HTTPException(409,'Evidence changed during analysis')
@@ -276,7 +287,8 @@ def register(app,scope):
                 source=json.loads(case['source'])
                 if source['existing_sequence']:raise HTTPException(409,'Existing recovery sequence must be reviewed in workbench')
                 u=one(c,'SELECT * FROM customers WHERE id=?',(case['customer'],));channel=b.get('channel','email');recipient=outreach.permission(c,u,channel,'estimate') if channel in outreach.CHANNELS else None
-                if not recipient or b.get('confirmed') is not True:raise HTTPException(409,'Confirm exact recipient/channel/purpose and advisor facts')
+                grant=one(c,'SELECT recorded_at FROM contact_permissions WHERE customer=? AND channel=? AND purpose=? AND recipient=? AND allowed=1',(u['id'],channel,'estimate',recipient)) if recipient else None
+                if not recipient or not fresh_permission(c,grant) or b.get('confirmed') is not True:raise HTTPException(409,'Confirm fresh permission for exact recipient/channel/purpose and advisor facts')
                 # Deliberately bounded draft: free-form commitments cannot enter this workflow.
                 draft=b.get('draft',agents.DRAFT)
                 if draft not in (agents.DRAFT,'Please arrange an advisor callback.'):raise HTTPException(422,'Choose the verified commitment-free callback draft')

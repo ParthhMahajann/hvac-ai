@@ -9,3 +9,5 @@ Testing: tests/conftest.py sets HVAC_DB before application imports. Every standa
 Paid pilot: Follow [paid pilot readiness](docs/PAID_PILOT_READINESS.md) and record gate evidence in the test report. Contractor onboarding and real provider checks require separate authorization.
 Commands: `python -m app.seed` (initialize), `python -m app.launch` (start), `python -m pytest -q`, `python -m app.seed --reset` (disposable demo only). See README.md and docs/DEMO_RUNBOOK.md.
 
+
+2026-12-26 user-authorized narrowly scoped exception: personal, manual Codex Terra review of synthetic data only through the supported signed-in CLI; opt-in fresh assurance demo via ./start-assurance.ps1 -CodexDemo. This never authorizes live customer/provider actions, public or shared inference, API billing, background use, credentials extraction, or real customer data. Read docs/CODEX_TERRA_DEMO.md before changing it.
