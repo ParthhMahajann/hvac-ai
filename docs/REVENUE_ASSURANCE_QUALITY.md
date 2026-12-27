@@ -39,6 +39,12 @@ The historical transfer score is **below 90%**. Qwen correctly handled 10/10 rep
 
 Reproduce with python tests/commercial_transfer.py --local-model. This runs all predictions before reading the answer key. [Case outcomes](office-transfer-results.csv) and local run data/transfer-72usuh1j. This is an additional diagnostic, separate from the predeclared threshold. Keep the cases out of training and prompt examples. Future work needs independently supplied phrasing and adjudicated labels before making a broad accuracy claim.
 
+## Additional unchanged regressions
+
+The older assurance set scored 15/16 categories and its extension 2/3. All 19 responses came from local Qwen. Routes and current IDs were correct 19/19, unsupported commitments zero, and separate financial checks 5/5. The legacy intake template diagnostic scored 8/12 in fallback. This is a different feature from protected-office estimate triage. All sample sets here are fictional. Never present the highest score as an overall product accuracy figure.
+
+Run python tests/verify_quality_evidence.py to recalculate both archived score tables from the saved CSVs and the original fixture labels without a database or model. This checks that the recorded outputs reconcile. To regenerate predictions, use the benchmark commands above with the loopback model.
+
 ## Historical scores before the classifier change
 
 # Office triage evidence — 2026-12-27

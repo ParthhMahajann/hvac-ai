@@ -59,3 +59,9 @@ Before any real engagement, the buyer must agree storage location, retention, de
 This release exercises local account and process separation on one Windows machine under one operating-system user. Anyone with sufficient filesystem or shell access can administer those files. Hosting requires independent access and security review, managed identity and MFA, encrypted network and storage boundaries, backup custody, retention and deletion tests, alerting and an approved operating budget. A separately authorized buyer must validate exports, prices, contact permissions, workflow times and outcomes.
 
 Reproduce the local evidence with python -m pytest -q, python tests/browser_office.py, python tests/browser_assurance.py, python tests/assurance_operability.py and python tests/office_quality.py. The --local-model option on the last command exercises the running local Qwen model. Each harness provisions disposable data under data/. Keep the answer labels separate from tuning.
+
+## Current release validation
+
+Use python tests/release_quality.py --local-model for the 104-case benchmark and python tests/commercial_transfer.py --local-model for the historical ten-label check. Each creates a fresh output folder. Run python tests/verify_quality_evidence.py for the short offline audit of the archived predictions. See [quality and limits](REVENUE_ASSURANCE_QUALITY.md). Never use the held-out messages in prompts, training or tuning.
+
+Before showing a prospect the fictional office, use the [buyer copy](../output/pdf/HVAC-office-review.pdf) to compare Q0000, RA-J-missing, RA-J-balance, RA-J-warranty and RA-J-unapproved with their sources. Select All statuses for excluded warranty records. Keep the discussion about what staff would check. Nothing needs to be sent or invoiced.

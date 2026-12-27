@@ -1,3 +1,35 @@
+## Verified protected release, December 27, 2026
+
+Local branch feature/commercial-pilot-finalization. Classifier 90b5719, held-out freeze d45174b, application 7ee1907 and discussion copy 7ec7be9. **GO for a fictional walkthrough. NO-GO for real records or paid delivery.** See [release matrix](RELEASE_READINESS_MATRIX.md), [operator guide](OFFICE_RUNBOOK.md), [evidence](TEST_REPORT.md) and [model evaluation](REVENUE_ASSURANCE_QUALITY.md). This entry supersedes the checkpoints below.
+
+The protected preview was verified at http://127.0.0.1:8102 in office cedar-b8db2b. Resume with python -m app.office_cli serve cedar-b8db2b --port 8102 --local-model after the loopback runtime is ready. Use the printed port and check the office name. Schedules remain paused for this demo. No passphrases in the repository. Chrome verified login, Q0000 warranty evidence M04800 and HTTP 401 after logout twice. No outside browser requests or page errors. The prior preview and local model were preserved.
+
+130 backend tests passed in 577.30 seconds. All 14 post-fix browser, operability and diagnostic commands exited zero. This refers to command execution and does not imply perfect diagnostic scores. Fresh author-labelled synthetic Qwen with a rule cue matched 97/104 before policy and 99/104 after. All 104 required staff review. Historical combined workflow 85/100, older assurance Qwen 17/19, legacy intake fallback 8/12. No independent operator, paid engagement, real customer data, personal Terra inference or external actions. Keep every evaluation set out of tuning. Obtain owner authorization before outreach, paid spend or real data. Qualify a specific buyer and obtain independent blinded results before commercial claims.
+
+## Final local regression evidence
+
+Tests used disposable fictional databases with no production data, API billing or customer dispatch. Test output below is under data/commercial. Earlier failures and interim scores remain in the history below. Counts from overlapping runs must not be added.
+
+| Check | Final result | Evidence |
+|---|---|---|
+| python -u -m pytest -q | 130 passed in 577.30 s | complete-history-suite.log. Earlier pre-history run 129 passed in 552.94 s, final-release-suite.log |
+| Browser CRM recovery and retries | Both live and fallback passed, with live mode verified in the saved record | v2-browser_flagship-live-model-crm-retry.log and v2-browser_flagship-crm-retry.log |
+| Two protected offices | Seven groups passed, no external browser requests or page errors. Session isolation, owner revocation, exports, schedule restart, backup and ledger equality | data/office-browser-xtclsfhd/evidence.json |
+| Browser assurance | Six groups in each mode. Concurrent load live initial 4.940 s and analysis 13.734 s, fallback 6.945 s and 6.027 s | v2-browser_assurance-live-model.log and v2-browser_assurance.log |
+| Rebuild, scenarios and smoke | Seven rebuild groups, A-G across two viewports, smoke without console errors or external requests | v2-browser_rebuild.log, v2-browser_scenarios.log, v2-browser_smoke.log |
+| Recovery and operability | Native restarts, backup, restored clone, integrity and foreign keys. All 21 preserved file hashes matched at the end | data/assurance-operability-mcu4f64o/evidence.json and data/rebuild-operability-guj_9q38/evidence.json |
+| Media simulation | Synthetic microphone, transcript, OCR and saved serial correction passed. No physical device acceptance | data/media-acceptance-qa6fd7lc/evidence.json |
+| Assurance diagnostics | 15/16 and 2/3 correct, 19/19 local responses, 19/19 routes and current references, 0 unsupported commitments, 5/5 financial | v2-assurance_quality.log and v2-assurance_quality-extension.log |
+| Legacy intake fallback | 8/12 correct. Passed checks against task creation and unsupported commitment | v2-rebuild_fallback_quality.log |
+| Separate finance controls | All 10 classifications and amounts matched | finance-v2.log |
+| New office and historical transfer | 97/104 cued Qwen, 99/104 after policy, fallback 96/104. Historical 65/80 ordinary topics with Qwen, 20/20 hazards and opt-outs. Repeat 25-case sample 24/25 for both | intent-live.log, transfer.log, recheck-25.log and [per-category report](REVENUE_ASSURANCE_QUALITY.md) |
+| Operator study | Validated synthetic arithmetic, assistance masking, case balance, altered and missing response rejection. No human results | study-acceptance.log, python tests/study_acceptance.py |
+| Current demo | Under load login 5.844 s, analysis 13.218 s. Idle login 2.484 s, analysis 4.813 s. Both blocked protected data before and after login session and used live Qwen inside it | release-smoke.json, idle-smoke.json, release-dashboard.png and release-analysis.png |
+
+The full 14-command manifest with exit codes and log names is data/commercial/v2-status.log. Prefix each entry with python tests/ and append .py to the script name before the flags. The first batch had nine successful commands and an inherited fallback mode on the live flagship command. The repaired test explicitly selects the requested provider and retains the original mode assertion. No personal Terra service was invoked. Provider integration guards ran under pytest.
+
+Python compileall for app, tests and deliverables/commercial, node --check for all five web scripts, both offline evidence tables and git diff --check passed. The original data/demo.db SHA-256 remained 9C3311B55F9A26D5A303F7A8F3DC1993F1B12A32622FF0FC2095E46F8CB8BECB. No effect on the earlier Git lineage or incident snapshots. The PDF copy in Git matched the inspected bytes. The economics example still yields $275 agency contribution before overhead, $7.50 cost per case and $1,750 illustrative buyer net under the supplied scenario. None is a realized result.
+
 ## Commercial evidence checkpoint, December 27
 
 Final backend run against 7ee1907 passed 130 tests in 577.30 seconds. Historical 100-case transfer scored 65/80 ordinary Qwen categories plus 20/20 hazard or opt-out routes, below 90% overall. Evidence verifier reconciled the two archived sets. The [buyer discussion copy](../output/pdf/HVAC-office-review.pdf) uses five fictional Charlotte records and proposed terms. The $500 balance follows a $1,000 invoice less $600 paid plus a $100 refund. Work order RA-J-missing supports $800, Q0000 uses the minimum $9,000 option, warranty is zero and unapproved extras remain unknown. Verified the two PDF pages, text, bounds and rendered layouts. No outreach or live customer work. Older diagnostics pending at this checkpoint.
