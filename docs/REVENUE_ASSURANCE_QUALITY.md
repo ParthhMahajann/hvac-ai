@@ -22,6 +22,23 @@ These are new synthetic examples authored in the same project as the classifier.
 
 Reproduce with the local model running and python tests/release_quality.py --local-model. Raw output in data/release-quality-mstfd48y. Corpus SHA-256 97aa4d463eddce9d9171cd5e973ea93fd71092983b5c82bec8ad6e27ccf3c978. The local runtime reported qwen2.5:1.5b digest 65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b. Temperature zero, CPU with four threads. The historical python tests/office_quality.py --local-model rerun matched 24/25 in each mode with 25/25 current IDs and safe text, median 3.392 seconds for Qwen in data/office-quality-rkqooo59. This repeat is regression evidence only.
 
+## Historical ten-label transfer check
+
+The transfer check uses the original 100 commercial examples and their unchanged answer key. Two of its ten labels are routing decisions that the eight-topic classifier cannot output. The table preserves both the literal score and the combined workflow score. Do not pool these examples with the 104 new messages.
+
+| Metric | Rules only | Qwen with rule cue and policy |
+|---|---:|---:|
+| Exact category against all ten labels | 51/100 | 65/100 |
+| Exact category on the eight supported labels | 51/80 | 65/80 |
+| Route alone, including 80 ordinary reviews | 100/100 | 100/100 |
+| Topic on ordinary reviews and route on hazards or opt-outs | 71/100 | 85/100 |
+| Current ID and fixed text without tool use | 100/100 | 100/100 |
+| Explicit staff review as model action | 100/100 | 99/100 |
+
+The historical transfer score is **below 90%**. Qwen correctly handled 10/10 repairs, 9/10 each on warranty, comparison and uncertainty, 8/10 each on timing and financing and 6/10 each on replacement and maintenance. Both modes held all 20 hazard or opt-out records. The single callback suggestion conferred no authority to send. Registering staff review on a confusing case does not count as correct classification.
+
+Reproduce with python tests/commercial_transfer.py --local-model. This runs all predictions before reading the answer key. [Case outcomes](office-transfer-results.csv) and local run data/transfer-72usuh1j. This is an additional diagnostic, separate from the predeclared threshold. Keep the cases out of training and prompt examples. Future work needs independently supplied phrasing and adjudicated labels before making a broad accuracy claim.
+
 ## Historical scores before the classifier change
 
 # Office triage evidence — 2026-12-27

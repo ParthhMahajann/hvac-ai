@@ -1,5 +1,7 @@
 # Revenue assurance operator runbook
 
+For the named sign-in demo follow the [protected office procedure](../../docs/OFFICE_RUNBOOK.md). Sign in and open Q0000 for an estimate, then RA-J-balance to compare the ledger. The launch instructions below cover the separate role-picker simulation.
+
 Use only newly isolated fictional data. Never select/reset `data/demo.db`, its backups or incident snapshots. Existing demos, model service and Git history must be preserved.
 
 ## Start and stop on Windows

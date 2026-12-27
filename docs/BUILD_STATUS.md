@@ -1,3 +1,11 @@
+## Commercial evidence checkpoint, December 27
+
+Final backend run against 7ee1907 passed 130 tests in 577.30 seconds. Historical 100-case transfer scored 65/80 ordinary Qwen categories plus 20/20 hazard or opt-out routes, below 90% overall. Evidence verifier reconciled the two archived sets. The [buyer discussion copy](../output/pdf/HVAC-office-review.pdf) uses five fictional Charlotte records and proposed terms. The $500 balance follows a $1,000 invoice less $600 paid plus a $100 refund. Work order RA-J-missing supports $800, Q0000 uses the minimum $9,000 option, warranty is zero and unapproved extras remain unknown. Verified the two PDF pages, text, bounds and rendered layouts. No outreach or live customer work. Older diagnostics pending at this checkpoint.
+
+## Timed comparison materials, December 27
+
+Initial regression passed 129 tests in 552.94 seconds before the history fix. Commit 7ee1907 includes the history and recovery changes. Live CRM and protected two-office browser reruns passed. Added a [paired operator worksheet and scorer](../deliverables/commercial/README.md#timed-operator-study). python tests/study_acceptance.py verified balanced assignments, withheld hints, inclusive cost accounting and incomplete or changed input rejection on disposable arithmetic fixtures. Blank worksheets generated in data/operator-study-vw9n2v1j. No human sessions were conducted. Final regression continues.
+
 ## Locked local accuracy and history verification, December 27
 
 Classifier 90b5719, evaluation d45174b. python tests/release_quality.py --local-model passed. All 104 synthetic messages had valid local responses. With the topic cue Qwen scored 97/104 before holds and 99/104 after holds, with current evidence, staff review and bounded text on 104/104. Fallback scored 96/104. [Per-message evidence](office-release-results.csv). The earlier 25-case rerun scored 24/25 in each mode. Financial labels passed 10/10. Original 100-case strict fallback categories scored 51/100 with correct routing on 100. The new set measures author-labelled synthetic classification only.
