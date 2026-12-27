@@ -1,3 +1,7 @@
+## Intent development checkpoint, 2026-12-27
+
+Base 448df1f. The main database hash still starts with 9C3311B5. python -m pytest tests/test_intent.py -q reproduced eight failures in ten new development cases (data/commercial/intent-before.log). After the first change, 21 focused checks passed in 2.19s. Eight local Qwen development examples scored 7/8, with an ambiguous message called repair. Clarified ambiguous examples and topic precedence before sealing the new evaluation. Capture the model category before overrides, preserve full text for source matching, keep evidence checks and staff control. Next run the predeclared release evaluation on new unseen messages. No independent operator labels yet.
+
 ## Protected office release — 2026-12-27
 
 Local implementation fb18913 on feature/commercial-pilot-finalization. [Office runbook](OFFICE_RUNBOOK.md) and [release decisions](RELEASE_READINESS_MATRIX.md). Two-process fictional office and original role-picker demos passed Chrome. Current preview http://127.0.0.1:8101 verified sign-in, live Qwen estimate review and logout. Resume with python -m app.office_cli serve cedar-b58b20 --port 8101 --local-model. Provision or rotate passwords locally. No credentials are committed.
