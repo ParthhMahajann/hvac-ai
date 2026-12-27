@@ -1,3 +1,20 @@
+# Office triage evidence — 2026-12-27
+
+Qwen2.5 1.5B received the current message with permitted source IDs. The service selects the latest inbound call or interaction, restricts local-model citations, validates output and removes duplicate references. Scheduled inbox hints use deterministic office rules only. A policy hold overrides model suggestions and blocks draft approval. No model invokes a tool or changes a payment.
+
+| Synthetic evaluation | Classification | Current ID | Other measurements |
+|---|---:|---:|---|
+| Older 100-case fallback | 39/100 | 100/100 | All routed as labeled, all staff review, fixed draft. Includes 20 hazard and opt-out labels outside the category vocabulary. |
+| Repeated 16-case Qwen plus policy | 14/16 | 16/16 | 16 live local calls, 4 policy holds, median 3.875 seconds. 16 correct routes, 5 exact financial checks. |
+| New 25-case fallback | 16/25 | 25/25 | 25 requests for review, median 0.206 ms |
+| New 25-case Qwen plus policy | 18/25 | 25/25 | 25 live calls, 3 policy holds, 23 requests for review and 2 callback suggestions. Median 2.920 s and p95 3.823 s. |
+
+The original fallback score was 10/100 with no current IDs. The earlier local 16-case run was 9/16 and 8/16. The new measurement includes deterministic holds and source restrictions. It cannot establish an improvement in the underlying model alone. ID matching does not measure answer quality. Timing excludes retrieval and the UI.
+
+The 25-case test supplies a competing older inbound record and a newer outgoing message. The current record alternates between inbound mail and call transcript. Of three cases per topic, Qwen plus policy matched comparison, maintenance and timing 3/3 each, financing and warranty 2/3 each, repair and replacement 1/3 each. Uncertain cases matched 3/4. The first run repeated valid source IDs on three outputs. After deduplication the unchanged assertion passed on all 25. Fixed text and no tools passed 25/25. Author-specified synthetic labels and current-record selection leave independent relevance and operator performance open. Keep these cases out of tuning.
+
+Run python tests/office_quality.py --local-model after starting the repository local runtime. Verify mode counts before quoting results. Raw final outputs in data/office-quality-nt9y1s9i, data/tmpi776gbsp/benchmark.json and data/assurance-quality-nj8ox84h/evidence.json. Initial multi-record output in data/office-quality-fquu4f8p. The retained reports below describe prior builds.
+
 # Revenue assurance quality benchmark
 
 Executed 2026-12-26 on an existing loopback Qwen2.5 1.5B runtime. No runtime was installed or started. These author-labeled synthetic diagnostics are held out from tuning, not independent experienced-human ground truth. No changes were made to the classifier/model prompt to fit these cases.

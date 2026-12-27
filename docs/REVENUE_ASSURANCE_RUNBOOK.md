@@ -34,7 +34,7 @@ For Ubuntu on the already configured environment, create a new `data/` directory
 | 8–9 | Demonstrate replay and opt-out using existing Customer 360 / recovery workbench controls. Return and Run daily review. | Repeat scans retain case IDs. New reply or contact suppression removes old approval. Existing simulator is the only delivery path. Source-change audit remains visible. Advance controlled clock from existing AI command center to demonstrate overdue escalation and 48-hour approval expiry. |
 | 9–10 | Export filtered evidence, expand Operating metrics and pricing sensitivity. | Compare source rows to cents. Staff time stays UNKNOWN unless actually measured; include AI correction in total. Day 30/60 comparison may be withheld. $3600 is illustration, not observed outcome. Set incremental jobs to 0 then −1 and uncheck reliable comparison. Explain open buyer/provider/operator gates. |
 
-Choose exact Review button names when a source search also finds a consolidated reference. Table scrolls within the queue at phone width. Filters cover all cases; only the first 100 matches render. Clear filters to return to the complete queue. Mobile navigation can scroll within the header menu.
+Choose exact Review button names when a source search also finds a consolidated reference. Table scrolls within the queue at phone width. Use Previous page and Next page to review all matches in groups of 100. Clear filters to return to the complete queue. Mobile navigation can scroll within the header menu.
 
 ## Shorter demonstrations
 

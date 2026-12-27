@@ -1,3 +1,5 @@
+The December 27 protected office release adds named login, isolated SQLite files and processes, scheduled internal reviews and current-record triage. Use the [office runbook](OFFICE_RUNBOOK.md), [quality measurements](REVENUE_ASSURANCE_QUALITY.md) and [current release matrix](RELEASE_READINESS_MATRIX.md) for the latest evidence. The original role-picker profile and proposed hosted architecture have separate scopes.
+
 # Revenue assurance specification and implementation
 
 The governing upgrade is `HVAC_2027_Revenue_Assurance_Codex_Prompt.md`. AGENTS.md safety constraints remain in force. This is a fictional, loopback demonstration of managed estimate review and completed-work reconciliation, retaining Flask/Werkzeug, SQLite WAL and local JavaScript. It does not bill, collect or deliver messages through the new assurance workflow.

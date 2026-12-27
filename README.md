@@ -1,3 +1,7 @@
+# Protected local office
+
+Use the [office runbook](docs/OFFICE_RUNBOOK.md) to provision a fresh fictional office, assign named users and run the review scheduler. Each office uses its own server process and database. The commercial package and role-picker demonstration remain available below. See the [current release decision](docs/RELEASE_READINESS_MATRIX.md).
+
 # Commercial pilot review
 
 See [pilot package](deliverables/commercial/README.md), [operator guide](deliverables/commercial/demo-guide.md), [current test evidence](docs/TEST_REPORT.md) and [release decisions](docs/RELEASE_READINESS_MATRIX.md).

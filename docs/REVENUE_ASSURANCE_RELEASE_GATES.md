@@ -1,3 +1,5 @@
+The December 27 protected office release adds named login, isolated SQLite files and processes, scheduled internal reviews and current-record triage. Use the [office runbook](OFFICE_RUNBOOK.md), [quality measurements](REVENUE_ASSURANCE_QUALITY.md) and [current release matrix](RELEASE_READINESS_MATRIX.md) for the latest evidence. The original role-picker profile and proposed hosted architecture have separate scopes.
+
 # Commercial release gates
 
 The upgrade is a locally exercised fictional demonstration. Commercial release remains blocked. Passing synthetic tests does not establish population safety, buyer demand, legal compliance, real integrations or incremental financial value.

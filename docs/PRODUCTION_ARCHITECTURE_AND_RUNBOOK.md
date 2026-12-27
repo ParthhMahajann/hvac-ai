@@ -1,3 +1,5 @@
+The December 27 protected office release adds named login, isolated SQLite files and processes, scheduled internal reviews and current-record triage. Use the [office runbook](OFFICE_RUNBOOK.md), [quality measurements](REVENUE_ASSURANCE_QUALITY.md) and [current release matrix](RELEASE_READINESS_MATRIX.md) for the latest evidence. The original role-picker profile and proposed hosted architecture have separate scopes.
+
 # Operating architecture and release control
 
 Current path: fictional export → local preview → exact approved commit → branch-scoped SQLite WAL → review queue → signed staff decision → local evidence export. Personal Terra is available only through the existing marked fictional owner-initiated CLI path. Local Qwen and bounded fallback remain available. Paid production inference requires a separately contracted provider account and approved spend cap.
