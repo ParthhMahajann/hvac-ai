@@ -21,6 +21,15 @@ async function assuranceView(){
     const failed=r.cases.filter(x=>x.status==='FAILED').length;
     health.innerHTML='<summary>Source and review health</summary>'+kv({branch:r.branch,role:$('#role').value,latest_imported_revision:latest||'UNKNOWN',failed_cases:failed,overdue_cases:m.overdue_cases,model:ds.model?.mode||'UNKNOWN',provider_cost:'UNKNOWN'})+(['owner','manager'].includes($('#role').value)?'<a href="/api/assurance/templates" download>Download fictional onboarding templates</a>':'');
     $('#content').append(health);
+    if (officeAccess?.office) {
+        if (officeAccess.user.role === 'advisor') {
+            $('[data-ra="scan"]').remove();
+            $('[data-fn="crm_mapping"]').remove();
+        }
+        $('.ra-queue').insertAdjacentHTML('beforebegin',
+            '<details class="panel" id="reviewPanel"><summary>Scheduled reviews</summary></details>');
+        showSchedule().catch(error => toast(error.message));
+    }
     $('#raStatus').value=assuranceStatus;$('#raWorkflow').value=assuranceWorkflow;$('#raBucket').value=assuranceBucket;$('#raSearch').value=assuranceSearch;
     ['raStatus','raWorkflow','raBucket','raSearch'].forEach(id=>$('#'+id).oninput=()=>{assuranceStatus=$('#raStatus').value;assuranceWorkflow=$('#raWorkflow').value;assuranceBucket=$('#raBucket').value;assuranceSearch=$('#raSearch').value;assurancePage=0;assuranceRows();});
     $('#raPrevious').onclick=()=>{assurancePage--;assuranceRows();};
@@ -40,10 +49,22 @@ async function assuranceDetail(id){
     const revision=viewRevision,request=++assuranceDetailRequest;const r=await api('assurance/case/'+id);
     if(page!=='assurance'||viewRevision!==revision||request!==assuranceDetailRequest)return;
     assuranceCase=r.case;const x=r.case;
-    $('#raDetail').innerHTML='<section class="panel ra-case"><h2>'+esc(x.record_id)+' · '+esc(x.type)+'</h2><p>'+esc(x.reason)+'</p><p>Exposure '+assuranceAmount(x.exposure_cents)+' / '+esc(x.bucket)+' / '+esc(x.status)+'</p><p>Required evidence: '+esc(x.required_evidence)+'</p><div class="actions">'+(x.workflow==='estimate'&&x.bucket==='estimate'?'<button class="primary" data-ra="analyze">Analyze latest evidence locally</button>'+(r.codex_demo_available?'<button class="secondary" data-ra="codex-analyze">Review with GPT-6.1 Terra (Codex plan)</button>':''):'')+'</div>'+
-      (x.proposal?'<div class="callout"><h3>'+esc(x.proposal.mode)+' recommendation</h3><p>'+esc(x.proposal.category)+' / '+esc(x.proposal.uncertainty)+' uncertainty / '+esc(x.proposal.action)+'</p><p>'+esc(x.proposal.draft)+'</p><p>Evidence: '+esc(x.proposal.evidence.join(', '))+'</p><p>'+esc(x.proposal.reason)+'</p></div>':'<p>Staff must verify source facts before a decision.</p>')+
+    $('#raDetail').innerHTML='<section class="panel ra-case"><h2>'+esc(x.record_id)+' · '+esc(x.type)+'</h2><p>'+esc(x.reason)+'</p><p>Exposure '+assuranceAmount(x.exposure_cents)+' / '+esc(x.bucket)+' / '+esc(x.status)+'</p><p>Required evidence: '+esc(x.required_evidence)+'</p><div class="actions">'+(x.workflow==='estimate'&&x.bucket==='estimate'&&!['RESOLVED','SUPPRESSED','APPROVED_FOR_SIMULATION','WAITING_FOR_REPLY'].includes(x.status)?'<button class="primary" data-ra="analyze">Analyze latest evidence locally</button>'+(r.codex_demo_available?'<button class="secondary" data-ra="codex-analyze">Review with GPT-6.1 Terra (Codex plan)</button>':''):'')+'</div>'+
+      (x.proposal?'<div class="callout"><h3>'+esc(x.proposal.mode)+' recommendation</h3><p>'+esc(x.proposal.category)+' · '+esc(x.proposal.model||x.proposal.mode)+' · '+esc(x.proposal.category_source||'staff review')+' / '+esc(x.proposal.uncertainty)+' uncertainty / '+esc(x.proposal.action.replaceAll('_',' '))+'</p><p>'+esc(x.proposal.review_step||'Verify source facts')+'</p><p>Evidence: '+esc(x.proposal.evidence.join(', '))+'</p><p>'+esc(x.proposal.reason)+'</p></div>':'<p>Staff must verify source facts before a decision.</p>')+
       '<div class="formgrid"><label>Responsible role<select id="raOwner">'+['manager','advisor','owner'].map(role=>'<option '+(role===x.owner?'selected':'')+'>'+role+'</option>').join('')+'</select></label><label>Decision<select id="raDecision"><option value="evidence">Record review evidence</option><option value="assign">Assign responsible role</option><option value="approve">Approve callback draft only</option><option value="reject">Reject / suppress</option><option value="resolve">Resolve case</option><option value="wait">Wait for reply</option></select></label></div><label for="raNote">Verification, decision or resolution evidence</label><textarea id="raNote" placeholder="Record what was checked and what remains unknown"></textarea><div class="formgrid"><label>Actual total staff seconds (optional)<input id="raSeconds" type="number" min="1" step="1" placeholder="Leave blank if unmeasured"></label><label>Included AI correction seconds<input id="raCorrection" type="number" min="0" step="1" value="0"></label></div><label>Callback channel<select id="raChannel"><option value="email">Email</option><option value="sms">SMS</option></select></label><p id="raRecipient"></p><p>Exact safe draft: Please arrange an advisor callback.</p><label><input id="raConfirmed" type="checkbox"> I verified the latest evidence, unknown terms and exact recipient/channel/purpose for this draft</label><button class="primary" data-ra="decision">Record decision</button><p>Approval records a draft only. No delivery, invoice or charge is created.</p>'+
       (x.approval?'<h3>Recorded exact approval</h3><pre>'+esc(JSON.stringify(x.approval,null,2))+'</pre>':'')+'<details open><summary>Source evidence</summary><pre>'+esc(JSON.stringify(r.source,null,2))+'</pre></details><details open><summary>Timestamped case audit</summary>'+r.events.map(e=>'<div class="log"><div><b>'+esc(e.action)+'</b> '+esc(e.actor)+'<p>'+esc(e.detail)+'</p></div><small>'+esc(e.created)+'</small></div>').join('')+'</details></section>';
+    if (officeAccess?.user.role === 'advisor') $('#raDecision option[value=assign]').remove();
+    const canApprove = x.workflow === 'estimate' && x.bucket === 'estimate' &&
+        x.status === 'READY_FOR_REVIEW' && x.proposal && x.proposal.category_source !== 'policy hold' &&
+        !r.source.existing_sequence;
+    if (!canApprove) $('#raDecision option[value=approve]').remove();
+    if (x.status !== 'APPROVED_FOR_SIMULATION') $('#raDecision option[value=wait]').remove();
+    if (officeAccess?.office && !canApprove) {
+        $('#raChannel').closest('label').hidden = true;
+        $('#raRecipient').hidden = true;
+        $('#raRecipient').nextElementSibling.hidden = true;
+        $('#raConfirmed').closest('label').hidden = true;
+    }
     const source=r.source;
     const evidence=document.createElement('div');
     evidence.className='callout';

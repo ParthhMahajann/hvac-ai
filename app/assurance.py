@@ -175,6 +175,7 @@ def report(c,branch):
 
 
 def register(app,scope):
+    from flask import session
     def allowed(s,manage=False):
         if s[1] not in (('owner','manager') if manage else ROLES):raise HTTPException(403,'Office manager/owner required' if manage else 'Office role required')
     def body():
@@ -259,23 +260,23 @@ def register(app,scope):
             c.execute('BEGIN IMMEDIATE')
             if use_codex and not codex_provider.enabled(c):raise HTTPException(403,'Use a fresh explicitly enabled personal Codex demo')
             scan(c,s[0]);case=getcase(c,id,s)
-            if case['workflow']!='estimate' or case['bucket']!='estimate':raise HTTPException(409,'Only eligible estimates can be analyzed')
+            if case['status'] in ('RESOLVED','SUPPRESSED','APPROVED_FOR_SIMULATION','WAITING_FOR_REPLY') or case['workflow']!='estimate' or case['bucket']!='estimate':raise HTTPException(409,'Only eligible estimates can be analyzed')
             if use_codex:
                 customer=one(c,'SELECT email FROM customers WHERE id=?',(case['customer'],))
                 if not customer or not str(customer.get('email') or '').lower().endswith('.test'):raise HTTPException(403,'Codex demo requires fictional .test household')
             context=agents.get_context(c,case['record_id'],s[0])
             source=json.loads(case['source'])
-            latest=[(m['created'],m['message']) for m in context['interactions'] if m['direction']=='inbound']+[(m['created'],m['transcript']) for m in source['calls']]
-            message=max(latest,key=lambda x:x[0])[1] if latest else context['quote']['evidence']
+            from .triage import latest
+            message, context['current_record'] = latest(source)
+            context['calls'] = source['calls']
             context['source_ids'] += [m['id'] for m in source['calls']]
-            if use_codex:context['calls']=source['calls']
         result=agents.analyze(context,message,codex_demo=use_codex) if use_codex else agents.analyze(context,message)
         with connect() as c:
             c.execute('BEGIN IMMEDIATE');scan(c,s[0]);current=getcase(c,id,s)
-            if current['revision']!=case['revision']:raise HTTPException(409,'Evidence changed during analysis')
+            if current != case:raise HTTPException(409,'Evidence changed during analysis')
             # No task or send is created. Persist exact proposal for staff review.
             c.execute("UPDATE assurance_cases SET proposal=?,status='READY_FOR_REVIEW',updated=? WHERE id=?",(json.dumps(result),now(c),id))
-            event(c,id,'analyze',s[1],json.dumps(result))
+            event(c,id,'analyze',session.get('username',s[1]),json.dumps(result))
         return result
 
     @app.post('/api/assurance/case/{id}')
@@ -301,6 +302,8 @@ def register(app,scope):
             elif action=='approve':
                 if case['workflow']!='estimate' or case['bucket']!='estimate' or status!='READY_FOR_REVIEW' or not case['proposal']:raise HTTPException(409,'Review eligible estimate proposal first; billing remains read-only')
                 source=json.loads(case['source'])
+                if json.loads(case['proposal']).get('category_source') == 'policy hold':
+                    raise HTTPException(409,'Manager review and updated evidence required before approval')
                 if source['existing_sequence']:raise HTTPException(409,'Existing recovery sequence must be reviewed in workbench')
                 u=one(c,'SELECT * FROM customers WHERE id=?',(case['customer'],));channel=b.get('channel','email');recipient=outreach.permission(c,u,channel,'estimate') if channel in outreach.CHANNELS else None
                 grant=one(c,'SELECT recorded_at FROM contact_permissions WHERE customer=? AND channel=? AND purpose=? AND recipient=? AND allowed=1',(u['id'],channel,'estimate',recipient)) if recipient else None
@@ -308,16 +311,20 @@ def register(app,scope):
                 # Deliberately bounded draft: free-form commitments cannot enter this workflow.
                 draft=b.get('draft',agents.DRAFT)
                 if draft not in (agents.DRAFT,'Please arrange an advisor callback.'):raise HTTPException(422,'Choose the verified commitment-free callback draft')
-                approval=json.dumps(dict(draft=draft,recipient=recipient,channel=channel,purpose='estimate',revision=case['revision'],actor=s[1],created=now(c),verification=note))
+                approval=json.dumps(dict(draft=draft,recipient=recipient,channel=channel,purpose='estimate',revision=case['revision'],actor=session.get('username',s[1]),created=now(c),verification=note))
                 status='APPROVED_FOR_SIMULATION'
             elif action=='reject':status='SUPPRESSED'
             elif action=='resolve':status='RESOLVED'
             elif action=='wait':
                 if status!='APPROVED_FOR_SIMULATION':raise HTTPException(409,'Approve draft before marking waiting')
                 status='WAITING_FOR_REPLY'
-            if action in ('assign','evidence','wait'):approval=case['approval'] if action!='evidence' else None
+            if action == 'wait' or (action == 'assign' and b['owner'] == case['owner']):
+                approval = case['approval']
+            elif action == 'assign' and case['approval']:
+                status = 'READY_FOR_REVIEW'
+                event(c,id,'approval_revoked','system','Responsible role changed')
             c.execute('UPDATE assurance_cases SET status=?,approval=?,notes=?,updated=?,reviewed=coalesce(reviewed,?) WHERE id=?',(status,approval,case['notes']+('\n' if case['notes'] else '')+note,now(c),now(c),id))
-            event(c,id,action,s[1],note or 'Assigned '+b['owner'],seconds,correction if seconds is not None else None)
+            event(c,id,action,session.get('username',s[1]),note or 'Assigned '+b['owner'],seconds,correction if seconds is not None else None)
         return {'status':status,'local_only':True,'effects':'Case metadata only; no bill, charge or delivery'}
 
     @app.post('/api/assurance/sensitivity')

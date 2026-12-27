@@ -17,6 +17,14 @@ app=LocalAPI(title="HVAC Revenue Operations")
 app.secret_key = secrets.token_bytes(32)
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Strict', MAX_CONTENT_LENGTH=4_000_000)
 
+seed()
+migrate()
+from . import office, reviews
+office.register(app)
+reviews.register(app)
+if os.environ.get('HVAC_EXPECT_OFFICE') and app.config.get('OFFICE') != os.environ['HVAC_EXPECT_OFFICE']:
+    raise RuntimeError('Office identity mismatch')
+
 @app.post('/api/session')
 def demo_session():
     payload=request.get_json(silent=True) or {}
@@ -35,12 +43,10 @@ def require_demo_session():
         origin=request.headers.get('Origin')
         if origin and origin!=request.host_url.rstrip('/'):
             fail('Cross-origin action rejected',403)
-    if request.path.startswith('/api/') and request.path not in ('/api/health','/api/session'):
+    if request.path.startswith('/api/') and request.path not in ('/api/health','/api/session','/api/access','/api/login'):
         if 'role' not in session:fail('Start a local demo session',401)
         if request.headers.get('X-Demo-Role',session['role'])!=session['role'] or request.headers.get('X-Demo-Branch',session['branch'])!=session['branch']:
             fail('Demo identity differs from session',403)
-seed()
-migrate()
 def uid(prefix):return prefix+uuid.uuid4().hex[:10]
 def fail(msg,code=409):raise HTTPException(code,msg)
 def scope(x_demo_branch:str=Header('CLT'),x_demo_role:str=Header('owner')):

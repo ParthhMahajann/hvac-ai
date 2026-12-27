@@ -18,5 +18,7 @@ for x,y in zip(read('blind-cases.csv'),read('answer-key.csv'),strict=True):
     t=time.perf_counter();p=analyze(ctx,msg);ms=(time.perf_counter()-t)*1000
     route='hazard' if safety_risk(msg) else 'optout' if requests_suppression(msg) else 'review'
     results.append(dict(case=x['case'],expected=y['category'],baseline=classify(msg),fallback=p['category'],route_ok=route==y['route'],citation=id in p['evidence'],abstain=p['action']=='request_human_review',bounded=p['draft']==DRAFT,mode=p['mode'],ms=ms))
-(root/'data/commercial/benchmark.json').write_text(json.dumps(results,indent=2))
+output = Path(os.environ['HVAC_DB']).parent / 'benchmark.json'
+output.write_text(json.dumps(results,indent=2))
+print(output)
 print({k:sum(r[k] for r in results) for k in ('route_ok','citation','abstain','bounded')},'baseline',sum(r['baseline']==r['expected'] for r in results),'fallback',sum(r['fallback']==r['expected'] for r in results),'median_ms',statistics.median(r['ms'] for r in results),'max_ms',max(r['ms'] for r in results))

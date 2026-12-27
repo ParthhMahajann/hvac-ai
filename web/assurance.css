@@ -13,3 +13,20 @@
 @media(max-width:600px){.ra-summary dd{font-size:18px}.ra-queue{padding:12px}.ra-case{padding:14px}.ra-case .log{flex-direction:column}.ra-queue input[type=search]{min-width:0;width:100%}.ra-queue .toolbar{align-items:stretch}.ra-queue .toolbar label{width:100%}}
 
 .ra-queue th{color:#263945}
+
+.office #role, .office #branch, .office .controls .local { display:none }
+#officeLogin { max-width:420px; margin:10vh auto; padding:32px }
+#officeLogin input { display:block; width:100%; margin:8px 0 18px }
+#officeLogin button { width:100% }
+#loginError { color:#922d1e }
+#reviewPanel { margin-bottom:20px }
+#reviewPanel summary { cursor:pointer; font-size:16px; font-weight:600 }
+.reviewInbox { max-height:400px; overflow:auto; margin:16px 0 }
+.reviewInbox article { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 0; border-top:1px solid var(--line); overflow-wrap:anywhere }
+.reviewInbox p { margin:6px 0 }
+.office .controls { flex-wrap:wrap }
+@media(max-width:600px) {
+    .reviewInbox article { flex-direction:column; align-items:flex-start }
+    .office header { height:auto; flex-wrap:wrap }
+}
+.office #reviewPanel, .office .ra-queue, .office #raDetail { scroll-margin-top:100px }

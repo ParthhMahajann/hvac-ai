@@ -11,6 +11,8 @@ def seed(reset=False):
         if DB.resolve()!=main_database and not test_mode:
             raise RuntimeError("Reset limited to disposable demo database")
         with connect() as old:
+            if one(old,"SELECT value FROM meta WHERE key='office'"):
+                raise RuntimeError("Protected offices cannot be reset")
             if one(old,"SELECT value FROM meta WHERE key='demo'")!={'value':'cedar-ridge-demo'}:raise RuntimeError("Not a demo DB")
             backup=DB.with_suffix(".backup.db")
             with sqlite3.connect(backup) as dest: old.backup(dest)

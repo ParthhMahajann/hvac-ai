@@ -35,7 +35,14 @@ if __name__=='__main__':
             conn.request('GET','/api/health');r=conn.getresponse()
             print(f"Health HTTP {r.status}: {r.read().decode().strip()} | startup {time.perf_counter()-began:.2f}s",flush=True)
         finally:conn.close()
+        schedule = None
+        if app.config.get('OFFICE'):
+            from .reviews import start
+            schedule = start()
         try:worker.join()
         except KeyboardInterrupt:server.shutdown()
+        finally:
+            if schedule:
+                schedule.set()
         break
     else:raise SystemExit('No free demo ports')
