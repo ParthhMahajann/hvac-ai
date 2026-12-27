@@ -1,3 +1,11 @@
+## Market usability checkpoint — 2026-12-27
+
+Public Jobber feature and automation documentation describes pipeline visibility, quote/invoice follow-ups and configurable triggers. Source https://www.getjobber.com/features/ and https://help.getjobber.com/en/articles/custom-automation-builder/ reviewed this session. Public marketing documentation establishes advertised features, not independently measured comparative quality.
+
+Removed the assurance console's first-100-only navigation limit. Previous/next pages now expose every matching case, clamp after changes and reset on new filters. Three direct rendering checks passed for first/last/empty pages. Node syntax passed. Browser workflow evidence is data/commercial/pagination-browser.log. Initial isolated rendering harness lacked a document stub and was corrected before the three passing checks.
+
+Commercial equivalence remains unestablished. Open work includes authenticated identities, tenant isolation, durable scheduled operations, independently validated AI quality, authorized provider integrations, operational support and buyer outcome evidence. Existing scope remains two revenue assurance workflows and simulated integrations.
+
 Verification passed 103 existing tests in 341.64s plus four new source regressions in 3.99s. Chrome acceptance passed with zero page errors/external requests. Logs in data/commercial/local-gates-suite.log and evidence-browser.log.
 
 ## Local evidence improvement — 2026-12-26
