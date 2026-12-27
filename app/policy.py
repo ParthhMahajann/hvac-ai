@@ -42,12 +42,20 @@ def requests_suppression(text):
     ))
 
 
-def recovery_eligibility(c, q, channel=None, as_of=None):
+def recovery_eligibility(c, q, channel=None, as_of=None, *, history=None):
     """One current-state policy for queue, dashboard and final delivery."""
     from datetime import timedelta
     from .db import one, now, dt
     from . import outreach
     u=one(c,'SELECT * FROM customers WHERE id=?',(q['customer'],))
+    # A short UI history must never hide a safety report or withdrawal of consent.
+    if history is None:
+        history = [row[0] for row in c.execute(
+            '''SELECT message FROM interactions WHERE customer=? AND direction='inbound'
+               UNION ALL SELECT transcript FROM calls WHERE customer=?''', (u['id'],u['id']))]
+    texts = [q.get('evidence') or ''] + [text or '' for text in history]
+    if any(safety_risk(t) for t in texts):return 'safety escalation'
+    if any(requests_suppression(t) for t in texts):return 'opted out'
     if q['status']!='open':return q['status']
     if u['optout']:return 'opted out'
     if not u['consent']:return 'permission missing'

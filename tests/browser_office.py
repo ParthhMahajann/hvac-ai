@@ -20,15 +20,19 @@ servers = []
 password = secrets.token_urlsafe(24)
 
 
-def provision(tenant):
+def office_command(secret, *args):
     # Enter a disposable passphrase via stdin without writing credentials to disk.
     create = """import sys
 from app import office_cli
 password = sys.stdin.readline().strip()
 office_cli.getpass = lambda _: password
 office_cli.main()"""
-    subprocess.run([sys.executable, '-c', create, 'create', tenant], cwd=ROOT,
-                   input=password+'\n', text=True, check=True)
+    return subprocess.run([sys.executable, '-c', create, *args], cwd=ROOT,
+                          input=secret+'\n', text=True, check=True, capture_output=True).stdout
+
+
+def provision(tenant):
+    office_command(password, 'create', tenant)
     return ROOT / 'data' / ('office-' + tenant) / 'office.db'
 
 
@@ -119,6 +123,13 @@ def run():
         assert page.request.get(b+'/api/assurance').status == 401
         assert page.request.get(a+'/api/assurance').status == 200
         checks.append('Independent records, exports, schedules and logout')
+        page.goto(a)
+        page.get_by_text('Branch access and sign-in history').click()
+        page.once('dialog', lambda dialog: dialog.accept())
+        page.get_by_role('button', name='Sign out all sessions', exact=True).click()
+        page.get_by_label('Passphrase').wait_for()
+        assert page.request.get(a+'/api/workspace').status == 401
+        checks.append('Owner access history and sign-out across sessions')
         browser.close()
     servers[0].terminate()
     servers[0].wait(timeout=10)
@@ -141,6 +152,23 @@ def run():
         assert before == [c.execute('SELECT count(*) FROM '+table).fetchone()[0] for table in ('interactions','payments','invoices','tasks')]
     c.close()
     checks.append('Catch-up after restart, stable simulated contact, invoice, payment and task counts')
+    archive_password = secrets.token_urlsafe(24)
+    archive_id = office_command(archive_password, 'backup', north).split()[-1]
+    clone = 'clone-' + secrets.token_hex(5)
+    office_command(archive_password, 'restore', north, '--archive', archive_id, '--into', clone)
+    from contextlib import closing
+    clone_path = ROOT / 'data' / ('office-' + clone) / 'office.db'
+    with closing(sqlite3.connect(clone_path)) as restored:
+        assert restored.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
+        assert not restored.execute('PRAGMA foreign_key_check').fetchone()
+        assert not restored.execute('SELECT 1 FROM office_users').fetchone()
+        assert not restored.execute('SELECT 1 FROM review_schedule WHERE enabled').fetchone()
+        assert restored.execute("SELECT 1 FROM assurance_cases WHERE notes LIKE '%North-only review note%'").fetchone()
+        with closing(sqlite3.connect(db1)) as source:
+            for query in ('SELECT id,amount FROM payments ORDER BY id', 'SELECT id,total FROM invoices ORDER BY id'):
+                assert source.execute(query).fetchall() == restored.execute(query).fetchall()
+    office_command(secrets.token_urlsafe(24),'account',clone,'--user','reviewer','--role','owner')
+    checks.append('Encrypted backup and fresh office restore with exact ledgers, cleared users and paused schedules')
     assert not errors and not external
 
 

@@ -22,6 +22,7 @@ async function assuranceView(){
     health.innerHTML='<summary>Source and review health</summary>'+kv({branch:r.branch,role:$('#role').value,latest_imported_revision:latest||'UNKNOWN',failed_cases:failed,overdue_cases:m.overdue_cases,model:ds.model?.mode||'UNKNOWN',provider_cost:'UNKNOWN'})+(['owner','manager'].includes($('#role').value)?'<a href="/api/assurance/templates" download>Download fictional onboarding templates</a>':'');
     $('#content').append(health);
     if (officeAccess?.office) {
+        if (officeAccess.user.role === 'owner') accessPanel();
         if (officeAccess.user.role === 'advisor') {
             $('[data-ra="scan"]').remove();
             $('[data-fn="crm_mapping"]').remove();

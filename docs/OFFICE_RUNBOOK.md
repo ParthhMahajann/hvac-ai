@@ -22,7 +22,7 @@ The original .\start-assurance.ps1 entry point creates a role-picker demonstrati
 1. Owner or manager opens Scheduled reviews, selects a frequency of 15, 30, 60, 240 or 1440 minutes and enables reviews. The first check becomes due immediately. Refresh results after the worker's next poll and scan. Advisors can read results and record reviews. Owner and manager control schedules, imports, assignments and the branch eligibility window.
 2. Inspect run history and open a case from the prioritized list. Safety escalations come first. Disputes, failures and overdue items precede ordinary work. Suggestions come from local rules against the most recent inbound message or call. The schedule creates an internal inbox only. Case detail rechecks the current records.
 3. Analyze an eligible estimate to request a single local model review. Inspect the model mode, category origin, exact evidence and uncertainty. The assistant can suggest verification steps. Check the actual source and consent before approving an exact callback draft. A policy hold requires updated evidence. Reassignment invalidates approval. Billing actions remain with staff.
-4. A failed scan rolls back its work, records the exception type and retries after 1, 2, 4, 8, 16, 32 and then 60 minutes. Check source integrity before enabling again. Pause stops future cycles and keeps the last results available. Each branch retains its most recent 100 run summaries. Sign out when finished.
+4. A failed scan rolls back its work, records the exception type and retries after 1, 2, 4 and 8 minutes. Five consecutive failures pause the schedule. An alert appears when loading or refreshing a failed scan or a schedule overdue by more than two minutes. Check source integrity before enabling again. Pause stops future cycles and keeps the last results available. Each branch retains its most recent 100 run summaries. Sign out when finished.
 
 The scheduler polls every ten seconds while the protected server runs. Missed intervals coalesce into one current review on restart. The wall clock controls polling and session expiry. The existing fictional clock controls case due dates, ledger cutoffs, eligibility and consent freshness. Leave the server running for recurring checks. Ctrl+C stops it. Restart with the same serve command. Sign in again after restart. The scheduler never advances the fictional clock or contacts any party.
 
@@ -35,7 +35,24 @@ python -m app.office_cli account cedar-test --user parth --role owner --branch C
 
 The second command rotates or re-enables the named account. Five failed password attempts lock a username for five minutes. Sessions have an eight-hour absolute lifetime with server-side revocation on sign-out, disable or rotation. The server checks identity and role on each request. Account maintenance is local to the machine operator. The office stores salted password hashes, session references and an access audit. Treat database files and backups as private. Failed work remains visible through run history.
 
-Keep a snapshot per office using SQLite backup to a fresh destination. Verify integrity, foreign keys, office marker, case counts, audit, signed ledger and schedule configuration on an isolated restored copy before resuming. Do not replace any active database. A restored copy contains old account state, so reapply access revocations and password rotations before use. A mistaken tenant identity, unexplained ledger difference or access anomaly is grounds to stop the affected server and preserve restricted evidence.
+Owners can open **Branch access and sign-in history** to inspect enabled accounts, lock state, unexpired session records and the last 20 access events. Sign out all sessions invalidates the selected user's server-side sessions for that branch. Use disable to prevent new sign-ins. Restart can invalidate signed cookies before the corresponding session records expire.
+
+## Encrypted recovery drill
+
+Use the project environment with cryptography installed from requirements.txt. The runtime-only install can serve the demo without this optional backup library. The following example assumes an existing synthetic cedar-test office.
+
+```powershell
+python -m app.office_cli backup cedar-test
+python -m app.office_cli restore cedar-test --archive <printed-id> --into cedar-drill
+python -m app.office_cli account cedar-drill --user reviewer --branch CLT --role owner
+python -m app.office_cli serve cedar-drill --port 8110
+```
+
+Replace <printed-id> with the 32 characters returned by backup. Choose an independent 18–256 character archive passphrase and keep it separately. The encrypted .hvac archive lives inside the source office folder. This local drill does not protect against losing the entire disk. Restore checks the passphrase and office binding, SQLite integrity, foreign keys and destination before publishing a new database. The source office stays available. A copied archive requires its original office name and archive ID.
+
+Recovery retains the case history, audit, payments and invoices. It clears login accounts, sessions, staged imports, active draft approvals, pending proposals and the review inbox. Re-provision users explicitly. Inspect the signed ledger and original case notes, recheck grants and review new proposals before enabling the paused schedules. The restored database is plaintext like the original local office. Keep both the active and recovered offices restricted to fictional data.
+
+Before any real engagement, the buyer must agree storage location, retention, deletion evidence, backup expiry, recovery targets and access ownership. A restored copy must respect intervening deletions and revocations before use. Stop the affected server on a mistaken tenant identity, unexplained ledger difference or access anomaly.
 
 ## Acceptance boundary
 

@@ -59,8 +59,11 @@ def tick(branch, timestamp=None):
             c.execute('ROLLBACK TO scan_work')
             failures = schedule['failures'] + 1
             delay = min(3600, 60 * 2**min(failures-1,6))
-            c.execute('UPDATE review_schedule SET failures=?, next_at=? WHERE branch=?', (failures,at+delay,branch))
-            c.execute("INSERT INTO review_runs VALUES(?,?,'retry',NULL,?)", (branch,at,type(error).__name__))
+            paused = failures >= 5
+            c.execute('UPDATE review_schedule SET enabled=?,failures=?,next_at=? WHERE branch=?',
+                      (not paused, failures, 0 if paused else at+delay, branch))
+            c.execute('INSERT INTO review_runs VALUES(?,?,?,NULL,?)',
+                      (branch, at, 'paused' if paused else 'retry', type(error).__name__))
         else:
             c.execute('UPDATE review_schedule SET failures=0,next_at=? WHERE branch=?', (at+schedule['minutes']*60,branch))
             c.execute("INSERT INTO review_runs VALUES(?,?,'complete',?,NULL)", (branch,at,count))
@@ -88,6 +91,13 @@ def start():
 
 def status(c, branch):
     schedule = one(c, 'SELECT * FROM review_schedule WHERE branch=?', (branch,))
+    schedule['alert'] = None
+    if schedule['failures'] >= 5:
+        schedule['alert'] = 'Five scans failed. Review the source and re-enable the schedule after correction.'
+    elif schedule['enabled'] and schedule['next_at'] < time.time() - 120:
+        schedule['alert'] = 'The review is over two minutes late. Check the office process and database.'
+    elif schedule['failures']:
+        schedule['alert'] = 'Last scan failed. The worker will retry automatically.'
     schedule['runs'] = rows(c, 'SELECT * FROM review_runs WHERE branch=? ORDER BY rowid DESC LIMIT 5', (branch,))
     if one(c, "SELECT name FROM sqlite_master WHERE type='table' AND name='assurance_cases'"):
         schedule['items'] = rows(c, """SELECT i.*,a.record_id,a.owner,a.due FROM review_inbox i

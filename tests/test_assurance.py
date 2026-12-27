@@ -11,6 +11,31 @@ def scan(client):
     return client.get('/api/assurance').json
 
 
+def test_older_inbound_controls_survive_outbound_burst(client):
+    from app.policy import recovery_eligibility
+    with connect() as c:
+        c.execute("DELETE FROM calls WHERE customer='C0000'")
+        c.execute("DELETE FROM interactions WHERE customer='C0000'")
+        for i in range(11):
+            insert(c,'interactions',id=f'burst-{i}',customer='C0000',created=f'2027-01-03T09:{i:02d}',
+                   direction='outbound' if i else 'inbound',channel='email',status='received',
+                   message='Our CO alarm is going off' if not i else 'Checking in')
+        q=one(c,"SELECT * FROM opportunities WHERE id='Q0000'")
+        assert recovery_eligibility(c,q)=='safety escalation'
+    def estimate():
+        return next(row for row in scan(client)['cases'] if row['record_id']=='Q0000')
+    assert estimate()['reason']=='safety escalation'
+    with connect() as c:
+        c.execute("UPDATE interactions SET message='Do not contact us' WHERE id='burst-0'")
+        assert recovery_eligibility(c,q)=='opted out'
+    assert estimate()['reason']=='opted out'
+    with connect() as c:
+        c.execute("UPDATE interactions SET message='Can I pay in installments?' WHERE id='burst-0'")
+    case=estimate()
+    result=client.post('/api/assurance/case/'+case['id']+'/analyze',json={})
+    assert result.status_code==200 and result.json['evidence']==['burst-0']
+
+
 def job_fixture():
     with connect() as c:
         for suffix,kind,total in [('missing','billable',80000),('warranty','warranty',0),('balance','billable',100000),('extra','billable',90000),('uncertain','uncertain',None),('consolidated','consolidated',80000),('dispute','billable',100000)]:

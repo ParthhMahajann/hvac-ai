@@ -20,12 +20,13 @@ def provider_mode():
 def _hash(context):
     return hashlib.sha256(json.dumps(context,sort_keys=True,default=str).encode()).hexdigest()
 
-def get_context(c,opportunity,branch):
+def get_context(c,opportunity,branch, *, full_history=False):
     quote=one(c,'SELECT q.* FROM opportunities q JOIN customers u ON u.id=q.customer WHERE q.id=? AND u.branch=?',(opportunity,branch))
     if not quote:raise ValueError('Opportunity outside selected branch')
     customer=one(c,'SELECT id,branch,name,consent,optout FROM customers WHERE id=?',(quote['customer'],))
     options=rows(c,'SELECT * FROM options WHERE opportunity=? ORDER BY id',(opportunity,))
-    interactions=rows(c,'SELECT * FROM interactions WHERE customer=? ORDER BY created DESC,rowid DESC LIMIT 8',(customer['id'],))
+    history_sql = 'SELECT * FROM interactions WHERE customer=? ORDER BY created DESC,rowid DESC'
+    interactions=rows(c,history_sql if full_history else history_sql+' LIMIT 8',(customer['id'],))
     exists=one(c,"SELECT name FROM sqlite_master WHERE type='table' AND name='verifications'")
     facts=one(c,'SELECT * FROM verifications WHERE opportunity=?',(opportunity,)) if exists else None
     sources=[quote['id']]+[o['id'] for o in options]+[m['id'] for m in interactions]

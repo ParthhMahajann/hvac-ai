@@ -72,6 +72,16 @@ async function showSchedule() {
     const panel = $('#reviewPanel');
     const schedule = await api('reviews');
     if (!panel.isConnected) return;
+    let alert = $('#reviewAlert');
+    if (!alert) {
+        alert = document.createElement('p');
+        alert.id = 'reviewAlert';
+        alert.className = 'callout warn';
+        alert.setAttribute('role','alert');
+        panel.before(alert);
+    }
+    alert.hidden = !schedule.alert;
+    alert.textContent = schedule.alert || '';
     const time = value => new Date(value * 1000).toLocaleString();
     const manager = officeAccess.user.role !== 'advisor';
     const status = schedule.enabled ? (schedule.failures ? 'Retry pending' : 'Active') : 'Paused';
@@ -109,4 +119,45 @@ async function showSchedule() {
     }
     $('#scheduleForm').onsubmit = event => { event.preventDefault(); save(true); };
     $('#pauseSchedule').onclick = () => save(false);
+}
+
+
+function accessPanel() {
+    const panel = document.createElement('details');
+    panel.className = 'panel ra-method';
+    panel.innerHTML = '<summary>Branch access and sign-in history</summary><div></div>';
+    $('#content').append(panel);
+    const body = panel.querySelector('div');
+    async function load() {
+        try {
+            const data = await api('controls');
+            body.innerHTML = `<div class="tablewrap"><table>
+                <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Unexpired sessions</th><th>Action</th></tr></thead>
+                <tbody>${data.accounts.map(account => {
+                    const status = !account.enabled ? 'Disabled' :
+                        (account.locked_until*1000 > Date.now() ? 'Locked' : 'Active');
+                    return `<tr><td>${esc(account.username)}</td><td>${esc(account.role)}</td>
+                        <td>${status}</td><td>${account.sessions}</td>
+                        <td><button class="secondary" data-signout="${esc(account.username)}"
+                            ${account.sessions ? '' : 'disabled'}>Sign out all sessions</button></td></tr>`;
+                }).join('')}</tbody></table></div>
+                <h3>Recent access events</h3>
+                ${data.events.map(event => `<p>${esc(new Date(event.at*1000).toLocaleString())}
+                    · ${esc(event.actor)} · ${esc(event.action)}</p>`).join('')}`;
+        } catch (error) {
+            body.textContent = error.message;
+        }
+    }
+    panel.ontoggle = () => { if (panel.open) load(); };
+    body.onclick = async event => {
+        const username = event.target.closest('[data-signout]')?.dataset.signout;
+        if (!username || !window.confirm('Sign out every session for '+username+'?')) return;
+        try {
+            await api('controls/revoke', {username, confirmed:true});
+            if (username === officeAccess.user.username) location.reload();
+            else await load();
+        } catch (error) {
+            toast(error.message);
+        }
+    };
 }

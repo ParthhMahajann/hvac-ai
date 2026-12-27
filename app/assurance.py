@@ -10,7 +10,7 @@ from .db import connect, rows, one, insert, now, dt, stamp
 from .http_local import Depends, HTTPException
 from .exports import safe_row
 from . import agents, outreach, codex_provider
-from .policy import recovery_eligibility, safety_risk, requests_suppression
+from .policy import recovery_eligibility
 from .reports import pilot_report
 
 STATUSES={'NEW','NEEDS_EVIDENCE','READY_FOR_REVIEW','APPROVED_FOR_SIMULATION','WAITING_FOR_REPLY','RESOLVED','SUPPRESSED','DISPUTED','FAILED'}
@@ -54,20 +54,19 @@ def fresh_permission(c, p):
 
 def findings(c,branch):
     for q in rows(c,'SELECT q.* FROM opportunities q JOIN customers u ON u.id=q.customer WHERE u.branch=?',(branch,)):
-        context=agents.get_context(c,q['id'],branch)
+        context=agents.get_context(c,q['id'],branch,full_history=True)
         context.pop('effective_time',None)
         context['permissions']=rows(c,'SELECT * FROM contact_permissions WHERE customer=? ORDER BY channel,purpose',(q['customer'],))
         context['contact']=one(c,'SELECT * FROM customers WHERE id=?',(q['customer'],))
-        context['calls']=rows(c,'SELECT * FROM calls WHERE customer=? ORDER BY created DESC,rowid DESC LIMIT 8',(q['customer'],))
+        context['calls']=rows(c,'SELECT * FROM calls WHERE customer=? ORDER BY created DESC,rowid DESC',(q['customer'],))
         context['source_revisions']=sources(c,context['source_ids'],branch)
-        policy=recovery_eligibility(c,q)
+        history=[m['message'] for m in context['interactions'] if m['direction']=='inbound']
+        history.extend(m['transcript'] for m in context['calls'])
+        policy=recovery_eligibility(c,q,history=history)
         context['age_window']=one(c,"SELECT value FROM meta WHERE key=?",('recovery_age_days:'+branch,)) or {'value':'60'}
         if policy=='eligible':
             grants=[p for p in context['permissions'] if p['allowed'] and p['purpose']=='estimate' and outreach.permission(c,context['contact'],p['channel'],'estimate')==p['recipient']]
             if not any(fresh_permission(c,p) for p in grants):policy='stale permission; verify provenance'
-        texts=[q['evidence'] or '']+[m['message'] or '' for m in context['interactions'] if m['direction']=='inbound']+[m['transcript'] or '' for m in context['calls']]
-        if any(safety_risk(t) for t in texts):policy='safety escalation'
-        elif any(requests_suppression(t) for t in texts):policy='opted out'
         value=min((o['amount'] for o in context['options'] if o['amount'] is not None),default=None)
         if value is None and policy=='eligible':policy='missing quote options'
         active=one(c,"SELECT id,status FROM tasks WHERE opportunity=? AND kind IN ('recovery','reminder') AND status IN ('pending','scheduled','retry_pending','sent','paused') ORDER BY rowid DESC LIMIT 1",(q['id'],))
@@ -264,7 +263,7 @@ def register(app,scope):
             if use_codex:
                 customer=one(c,'SELECT email FROM customers WHERE id=?',(case['customer'],))
                 if not customer or not str(customer.get('email') or '').lower().endswith('.test'):raise HTTPException(403,'Codex demo requires fictional .test household')
-            context=agents.get_context(c,case['record_id'],s[0])
+            context=agents.get_context(c,case['record_id'],s[0],full_history=True)
             source=json.loads(case['source'])
             from .triage import latest
             message, context['current_record'] = latest(source)

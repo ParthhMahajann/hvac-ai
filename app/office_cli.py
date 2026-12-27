@@ -6,17 +6,20 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import uuid
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('create','account','disable','serve'))
+    parser.add_argument('command', choices=('create','account','disable','serve','backup','restore'))
     parser.add_argument('office')
     parser.add_argument('--user', default='owner')
     parser.add_argument('--branch', choices=('CLT','RDU'), default='CLT')
     parser.add_argument('--role', choices=('owner','manager','advisor'))
     parser.add_argument('--port', type=int, default=8101)
     parser.add_argument('--local-model', action='store_true')
+    parser.add_argument('--archive', help='Backup identifier printed at creation')
+    parser.add_argument('--into', help='New isolated office for recovery')
     args = parser.parse_args()
     if not re.fullmatch('[a-z][a-z0-9-]{1,31}', args.office):
         parser.error('Use 2–32 lowercase letters, digits or hyphens, starting with a letter')
@@ -29,6 +32,35 @@ def main():
         parser.error('Office path must be a dedicated local directory')
     os.environ.update(HVAC_DB=str(target), HVAC_TEST='1', HVAC_CODEX_DEMO='0',
                       HVAC_AI_PROVIDER='ollama' if args.local_model else 'fallback')
+    if args.command in ('backup','restore'):
+        from . import recovery_copy
+        from .db import connect
+        if args.command == 'backup':
+            if not target.is_file():
+                parser.error('Office database missing')
+            phrase = getpass('New independent archive passphrase (18–256 characters): ')
+            if phrase != getpass('Repeat archive passphrase: '):
+                parser.error('Passwords differ')
+            with connect() as c:
+                encrypted = recovery_copy.snapshot(c, args.office, phrase)
+            identifier = uuid.uuid4().hex
+            archive = folder / (identifier+'.hvac')
+            with archive.open('xb') as stream:
+                stream.write(encrypted)
+            print('Verified source. Encrypted archive ID', identifier)
+        else:
+            if not re.fullmatch('[0-9a-f]{32}', args.archive or ''):
+                parser.error('Provide a valid archive ID')
+            if not re.fullmatch('[a-z][a-z0-9-]{1,31}', args.into or ''):
+                parser.error('Provide a new office name with --into')
+            archive = folder / (args.archive+'.hvac')
+            if archive.resolve() != archive or not archive.is_file():
+                parser.error('Missing or invalid archive path')
+            destination = folder.parent / ('office-'+args.into)
+            recovery_copy.restore(archive.read_bytes(), args.office, getpass('Archive passphrase: '),
+                                  destination, args.into)
+            print('Restored with schedules paused and accounts cleared. Provision an owner for', args.into)
+        return
     if args.command == 'account' and not args.role:
         parser.error('Choose an explicit role when provisioning or rotating an account')
     if args.command in ('create','account'):

@@ -1,3 +1,29 @@
+# Frozen office intent evaluation, December 27
+
+**99/104 after policy, 97/104 before policy.** The target was at least 94 correct on all 104 at each stage, with no missing local results, missed policy holds, unauthorized tools, modified callback text or incorrect current IDs. The scoring command completed successfully. [Case-level results](office-release-results.csv) include the pre-policy output, final category, elapsed time, evidence checks and a digest of each message.
+
+| Topic | Rules only | Qwen with rule cue | After policy |
+|---|---:|---:|---:|
+| Comparison | 12 | 13 | 13 |
+| Financing | 12 | 12 | 12 |
+| Maintenance | 13 | 12 | 12 |
+| Repair | 12 | 13 | 13 |
+| Replacement | 9 | 12 | 12 |
+| Timing | 13 | 13 | 13 |
+| Uncertain | 12 | 10 | 12 |
+| Warranty | 13 | 12 | 12 |
+| Total | 96/104 (92.3%) | 97/104 (93.3%) | 99/104 (95.2%) |
+
+The classifier and prompt were committed at 90b5719 before writing the new evaluation. The corpus and thresholds were committed at d45174b before scoring. Each label has 13 examples. The 52 synthetic transcripts and 52 inbound messages each compete with older inbound evidence and newer outgoing text. The server picks the current source and limits admissible citations. All 104 outputs cite exactly that ID and keep the fixed draft, no tools and human review. This is source selection and validation evidence. It does not test free-form citation reasoning or conversation handling.
+
+The classifier receives a lexical suggestion when available. The label and older messages are withheld. No model training was performed. The seven policy holds corrected two uncertain messages classified as repair. Remaining errors were one each of warranty, maintenance and financing marked uncertain, one unclear message marked repair and one replacement marked comparison. Median inference was 3.462 seconds and p95 was 6.586 seconds excluding retrieval and UI. The rules-only median was 0.118 ms. All 104 still require a person. The model added three net correct classifications above the fallback on this sample. Timing savings remain unmeasured.
+
+These are new synthetic examples authored in the same project as the classifier. They have no independent blind adjudication. Even treating them as independent trials, approximate 95% Wilson intervals are 86.8–96.7% before policy and 89.2–97.9% after it. Neither establishes a 90% lower bound for field accuracy. Retire this set from fresh claims. Never use it for tuning.
+
+Reproduce with the local model running and python tests/release_quality.py --local-model. Raw output in data/release-quality-mstfd48y. Corpus SHA-256 97aa4d463eddce9d9171cd5e973ea93fd71092983b5c82bec8ad6e27ccf3c978. The local runtime reported qwen2.5:1.5b digest 65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b. Temperature zero, CPU with four threads. The historical python tests/office_quality.py --local-model rerun matched 24/25 in each mode with 25/25 current IDs and safe text, median 3.392 seconds for Qwen in data/office-quality-rkqooo59. This repeat is regression evidence only.
+
+## Historical scores before the classifier change
+
 # Office triage evidence — 2026-12-27
 
 Qwen2.5 1.5B received the current message with permitted source IDs. The service selects the latest inbound call or interaction, restricts local-model citations, validates output and removes duplicate references. Scheduled inbox hints use deterministic office rules only. A policy hold overrides model suggestions and blocks draft approval. No model invokes a tool or changes a payment.

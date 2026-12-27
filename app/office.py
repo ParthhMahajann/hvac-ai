@@ -6,7 +6,7 @@ import time
 from flask import request, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from .db import connect, one
+from .db import connect, one, rows
 from .http_local import HTTPException
 
 METHOD = 'pbkdf2:sha256:600000'
@@ -90,7 +90,7 @@ def register(app):
             raise HTTPException(403, 'Refresh the office session')
         if request.path.startswith('/api/crm/') and user['role'] == 'advisor':
             raise HTTPException(403, 'Manager required')
-        if request.path not in ('/api/logout','/api/workspace','/api/dashboard','/api/reviews','/api/assurance') and not request.path.startswith(('/api/assurance/', '/api/crm/')):
+        if request.path not in ('/api/controls','/api/controls/revoke','/api/logout','/api/workspace','/api/dashboard','/api/reviews','/api/assurance') and not request.path.startswith(('/api/assurance/', '/api/crm/')):
             raise HTTPException(403, 'Unavailable in an office workspace')
 
     @app.after_request
@@ -107,6 +107,37 @@ def register(app):
         tenant = app.config.get('OFFICE')
         user = identity(tenant)
         return dict(office=tenant, user=user, csrf=session.get('csrf') if user else None)
+
+    @app.get('/api/controls')
+    def controls():
+        if not app.config.get('OFFICE') or session['role'] != 'owner':
+            raise HTTPException(403, 'Office owner required')
+        branch = session['branch']
+        with connect() as c:
+            accounts = rows(c, '''SELECT u.username,u.role,u.enabled,u.locked_until,count(s.id) AS sessions
+                FROM office_users u LEFT JOIN office_sessions s ON s.username=u.username AND s.expires>?
+                WHERE u.branch=? GROUP BY u.username ORDER BY u.username''', (int(time.time()),branch))
+            events = rows(c, '''SELECT at,actor,action,branch FROM office_audit
+                WHERE branch=? ORDER BY rowid DESC LIMIT 20''', (branch,))
+            return dict(accounts=accounts, events=events)
+
+    @app.post('/api/controls/revoke')
+    def revoke():
+        if not app.config.get('OFFICE') or session['role'] != 'owner':
+            raise HTTPException(403, 'Office owner required')
+        body = request.get_json(silent=True)
+        if not isinstance(body,dict) or body.get('confirmed') is not True or not isinstance(body.get('username'),str):
+            raise HTTPException(422, 'Confirm account sign-out')
+        branch, name = session['branch'], body['username']
+        with connect() as c:
+            c.execute('BEGIN IMMEDIATE')
+            if not one(c,'SELECT 1 FROM office_users WHERE username=? AND branch=?',(name,branch)):
+                raise HTTPException(404, 'Unknown office user')
+            c.execute('DELETE FROM office_sessions WHERE username=?', (name,))
+            audit(c, session['username'], 'Signed out all sessions for '+name, branch)
+        if name == session['username']:
+            session.clear()
+        return dict(revoked=True)
 
     @app.post('/api/login')
     def login():

@@ -4,13 +4,14 @@ root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root))
 run_dir=Path(tempfile.mkdtemp(prefix='flagship-acceptance-',dir=root/'data'))
 os.environ['HVAC_DB']=str(run_dir/'demo.db')
-os.environ['HVAC_TEST']='1'
+live_model='--live-model' in sys.argv
+os.environ.update(HVAC_TEST='1', HVAC_CODEX_DEMO='0',
+                  HVAC_AI_PROVIDER='ollama' if live_model else 'fallback')
 from app.seed import seed
 seed(True)
 from app.main import app
 from app import main, agents
 def unavailable(prompt, source_ids):raise OSError('Deterministic browser fallback test')
-live_model='--live-model' in sys.argv
 crm_mode='--crm' in sys.argv
 retry_mode='--retry' in sys.argv
 if not live_model:

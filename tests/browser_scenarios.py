@@ -19,7 +19,8 @@ from playwright.sync_api import sync_playwright
 server=make_server('127.0.0.1',0,app,threaded=True)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}'
-output=ROOT/'data'/'browser-scenarios';output.mkdir(exist_ok=True)
+output=Path(os.environ['HVAC_DB']).parent
+print('Evidence:', output, flush=True)
 evidence=[]
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe',headless=True,args=['--disable-gpu','--no-sandbox'])

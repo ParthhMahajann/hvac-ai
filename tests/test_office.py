@@ -139,3 +139,76 @@ def test_model_evidence_is_unique_and_owned(monkeypatch):
     proposal = agents.analyze(context, 'Could we compare options?')
     assert proposal['mode'] == 'local'
     assert proposal['evidence'] == ['I']
+
+
+def test_persistent_failure_pauses_and_alerts(workspace, monkeypatch):
+    headers = login(workspace)
+    payload = {'enabled':True, 'minutes':15, 'confirmed':True}
+    workspace.post('/api/reviews', headers=headers, json=payload)
+
+    def fail(c, branch):
+        raise ValueError('never put customer data into an alert')
+
+    monkeypatch.setattr(reviews, 'collect', fail)
+    for attempt in range(5):
+        reviews.tick('CLT', 2000000000 + attempt * 3600)
+    state = workspace.get('/api/reviews').json
+    assert state['enabled'] == 0 and state['failures'] == 5
+    assert state['alert'] and 'customer data' not in str(state)
+    assert not reviews.tick('CLT', 2100000000)
+    assert workspace.post('/api/reviews', headers=headers, json=payload).json['failures'] == 0
+
+
+def test_access_visibility_and_revocation(workspace):
+    headers = login(workspace)
+    listing = workspace.get('/api/controls').json
+    assert [row['username'] for row in listing['accounts']] == ['alex']
+    assert all('password' not in row for row in listing['accounts'])
+    assert all(row['branch'] == 'CLT' for row in listing['events'])
+    assert workspace.post('/api/controls/revoke', headers=headers,
+                          json={'username':'sam','confirmed':True}).status_code == 404
+    assert workspace.post('/api/controls/revoke', headers=headers,
+                          json={'username':'alex','confirmed':True}).status_code == 200
+    assert workspace.get('/api/workspace').status_code == 401
+    login(workspace, 'sam', 'fictional password two')
+    assert workspace.get('/api/controls').status_code == 403
+
+
+def test_recovery_isolated_restore(workspace):
+    import sqlite3
+    from contextlib import closing
+    from app import recovery_copy, assurance
+    from app.crm import _schema
+    login(workspace)
+    phrase = 'long independent fictional backup secret'
+    with db.connect() as c:
+        assurance.migrate(c)
+        _schema(c)
+        c.execute('INSERT INTO payments(id,amount) VALUES(?,?)', ('refund', -9300))
+        c.execute('UPDATE review_schedule SET enabled=1')
+        c.execute("INSERT INTO crm_stages(token,status) VALUES('old-token','previewed')")
+        db.insert(c, 'assurance_cases', id='case', customer='customer', status='APPROVED_FOR_SIMULATION',
+                  approval='draft', branch='CLT', workflow='estimate', record_id='Q', revision='v',
+                  source='{}', bucket='estimate', type='estimate', reason='test', required_evidence='test',
+                  owner='advisor', created=db.now(c), updated=db.now(c), due=db.now(c))
+    with db.connect() as c:
+        archive = recovery_copy.snapshot(c, 'north', phrase)
+        assert b'old-token' not in archive
+        assert c.execute('SELECT count(*) FROM office_users').fetchone()[0] == 2
+    destination = db.DB.parent / 'restored'
+    for tenant, key, data in [('south',phrase,archive), ('north','incorrect fictional archive password',archive),
+                              ('north',phrase,archive[:-1]+bytes([archive[-1]^1]))]:
+        with pytest.raises(ValueError):
+            recovery_copy.restore(data, tenant, key, destination, 'clone')
+        assert not destination.exists()
+    recovery_copy.restore(archive, 'north', phrase, destination, 'clone')
+    with pytest.raises(FileExistsError):
+        recovery_copy.restore(archive, 'north', phrase, destination, 'clone')
+    with closing(sqlite3.connect(destination/'office.db')) as c:
+        assert c.execute("SELECT value FROM meta WHERE key='office'").fetchone()[0] == 'clone'
+        assert c.execute('SELECT amount FROM payments').fetchone()[0] == -9300
+        assert set(c.execute("SELECT branch FROM office_audit WHERE action='Quarantined recovery from north'")) == {('CLT',), ('RDU',)}
+        for table in ('office_users','office_sessions','crm_stages'):
+            assert not c.execute('SELECT 1 FROM '+table).fetchone()
+        assert not c.execute('SELECT 1 FROM review_schedule WHERE enabled').fetchone()
+        assert c.execute('SELECT status,approval FROM assurance_cases').fetchone() == ('READY_FOR_REVIEW',None)
